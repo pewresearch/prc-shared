@@ -23,6 +23,8 @@ export type CreateValueColorScaleArgs = {
 	legend?: ThresholdLegendLanguage | null;
 	/** Ordinal legend order. Falls back to `domain` when empty. */
 	legendOrder?: string[] | null;
+	/** Per-chart pattern id suffix, matching the chart's `SeriesPatternDefs`. */
+	patternScope?: string;
 };
 
 export type ValueColorScale = {
@@ -114,12 +116,14 @@ export type ResolveBinPaintDefaults = {
  * @param binLabel     Domain key for this bin.
  * @param seriesStyles Named category styles.
  * @param defaults     Map-path stroke and fade when the series has none.
+ * @param patternScope Per-chart pattern id suffix.
  */
 export function resolveBinPaint(
 	scaleFill: string,
 	binLabel: string | number | null | undefined,
 	seriesStyles?: Record<string, CategoryStyle | undefined> | null,
-	defaults: ResolveBinPaintDefaults = {}
+	defaults: ResolveBinPaintDefaults = {},
+	patternScope = ''
 ): BinMarkPaint {
 	const fill = resolveBinFill(scaleFill, binLabel, seriesStyles);
 	const style =
@@ -133,7 +137,8 @@ export function resolveBinPaint(
 		fill:
 			resolvePatternFill(
 				{ fill, pattern: style?.pattern },
-				categoryKey
+				categoryKey,
+				patternScope
 			) ?? fill,
 		stroke: style?.stroke ?? defaults.stroke,
 		strokeWidth: style?.strokeWidth ?? defaults.strokeWidth,
@@ -189,7 +194,8 @@ export function createValueColorScale(
 				base.getFill(value),
 				styleKey(value),
 				args.seriesStyles,
-				defaults
+				defaults,
+				args.patternScope
 			),
 	};
 }

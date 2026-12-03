@@ -506,6 +506,7 @@ const baseConfig: BaseConfig = {
 		pathStroke: '#dadbdb',
 		pathStrokeWidth: 0.5,
 		showCountyBoundaries: false,
+		showDistrictOfColumbia: true,
 		showStateBoundaries: true,
 		zoomActive: false,
 		// Projection controls - defaults result in standard world view

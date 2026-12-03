@@ -1,4 +1,5 @@
 import type { Nodes } from '../types/nodes';
+import { UI_WHITE } from '../utilities/helpers';
 
 // Resolve node fill/stroke from `nodes` config and a series/category color.
 function resolveShapeColor(value: string, seriesColor: string): string {
@@ -6,7 +7,7 @@ function resolveShapeColor(value: string, seriesColor: string): string {
 		return seriesColor;
 	}
 	if (value === 'white') {
-		return '#ffffff';
+		return UI_WHITE;
 	}
 	return value;
 }

@@ -174,7 +174,7 @@ function contrastLabelFillForLightDark(barColor: string): string {
  * ui-white and ui-black definitions.
  */
 const UI_BLACK = 'light-dark(#000000, #f0f0f0)';
-const UI_WHITE = 'light-dark(#ffffff, #1a1a1a)';
+export const UI_WHITE = 'light-dark(#ffffff, #1a1a1a)';
 
 /**
  * Uniform halo color for label text outlines. Matches the chart background
@@ -306,7 +306,12 @@ export function getLabelFill({
 		labelCutoff !== undefined &&
 		barColor !== undefined
 	) {
-		if (labelPositionBar === 'outside' || barValue < labelCutoff) {
+		// A zero-value label sits on the background, not on a bar fill.
+		if (
+			labelPositionBar === 'outside' ||
+			barValue === 0 ||
+			barValue < labelCutoff
+		) {
 			return UI_BLACK;
 		}
 		return contrastLabelFillForLightDark(barColor);

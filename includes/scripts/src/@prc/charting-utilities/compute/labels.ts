@@ -117,18 +117,24 @@ const horizontalPositioning = (
 ) => {
 	const { x, y, width, height, value } = bar;
 	const { labelPositionDX, labelPositionDY, labelPositionBar } = config;
-	const tipAtStart = valueTipAtStart(bar, 'horizontal');
+	// A zero bar labels on the positive side, past the baseline.
+	const tipAtStart = value !== 0 && valueTipAtStart(bar, 'horizontal');
 	const tipX = tipAtStart ? x : x + width;
 	const outsideX = tipAtStart
 		? tipX - 5 + labelPositionDX
 		: tipX + 5 + labelPositionDX;
-	if (value < labelCutOff && stack === 'single') {
+	// A zero-length bar has no inside. A single bar labels it like a
+	// below-cutoff bar; a stacked segment labels it on its boundary.
+	if ((value < labelCutOff || value === 0) && stack === 'single') {
 		return {
 			x: outsideX,
 			y: y + height / 2 + labelPositionDY,
 		};
 	}
-	if (labelPositionBar === 'center') {
+	if (
+		labelPositionBar === 'center' ||
+		(labelPositionBar === 'inside' && value === 0)
+	) {
 		return {
 			x: x + width / 2 + labelPositionDX,
 			y: y + height / 2 + labelPositionDY,
@@ -150,7 +156,8 @@ const horizontalPositioning = (
 const verticalPositioning = (
 	bar: BarProps,
 	config: PositionProps,
-	labelCutOff: number
+	labelCutOff: number,
+	stack: 'stacked' | 'single'
 ) => {
 	const { x, y, width, height, value } = bar;
 	const { labelPositionDX, labelPositionDY, labelPositionBar } = config;
@@ -159,13 +166,16 @@ const verticalPositioning = (
 	const outsideY = tipAtStart
 		? tipY - 5 + labelPositionDY
 		: tipY + 5 + labelPositionDY;
-	if (Math.abs(value) < labelCutOff) {
+	if (Math.abs(value) < labelCutOff || (value === 0 && stack === 'single')) {
 		return {
 			x: x + width / 2 + labelPositionDX,
 			y: outsideY,
 		};
 	}
-	if (labelPositionBar === 'center') {
+	if (
+		labelPositionBar === 'center' ||
+		(labelPositionBar === 'inside' && value === 0)
+	) {
 		return {
 			x: x + width / 2 + labelPositionDX,
 			y: y + height / 2 + labelPositionDY,
@@ -195,7 +205,7 @@ const positionBarLabel = (
 	if (orientation === 'horizontal') {
 		return horizontalPositioning(bar, config, labelCutOff, stack);
 	}
-	return verticalPositioning(bar, config, labelCutOff);
+	return verticalPositioning(bar, config, labelCutOff, stack);
 };
 
 export { getLabelProps, getLabelFormat, positionNodeLabel, positionBarLabel };

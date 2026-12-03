@@ -43,6 +43,8 @@ export type Map = {
 	pathStroke: string;
 	pathStrokeWidth: number;
 	showCountyBoundaries: boolean;
+	/** `map-usa-block` and `map-usa-hex` only. When false, DC's cell is left empty. */
+	showDistrictOfColumbia: boolean;
 	showStateBoundaries: boolean;
 	zoomActive: boolean;
 	// Projection controls for custom map views

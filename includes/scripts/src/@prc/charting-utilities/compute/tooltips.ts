@@ -22,6 +22,12 @@ type TooltipPoint = {
 	y: any;
 	category: any;
 	color?: any;
+	/**
+	 * Color for `.isColor()` on a named token, where a token stands for its own
+	 * series, as `{{x}}` and `{{target}}` do on a Sankey link. A token not listed
+	 * takes `color`.
+	 */
+	tokenColors?: Record<string, string>;
 	/** Full flat row for arbitrary `{{key}}` template tokens. */
 	data?: Record<string, unknown>;
 	/**
@@ -200,7 +206,8 @@ function svgUserPointToViewport(
 function styleTooltipString(
 	formatString: string,
 	color: string,
-	wrapUnstyledTokens = true
+	wrapUnstyledTokens = true,
+	tokenColors?: Record<string, string>
 ) {
 	// Apply legacy modifiers to each token. Legacy formats also wrap plain
 	// tokens, while RichText templates preserve their authored markup.
@@ -219,7 +226,8 @@ function styleTooltipString(
 			key = key.replace('.toLowerCase()', '');
 		}
 		if (isColor || isBold || isLowerCase) {
-			return `<span style="color: ${isColor ? color : 'inherit'}; font-weight: ${
+			const tokenColor = tokenColors?.[key.trim()] ?? color;
+			return `<span style="color: ${isColor ? tokenColor : 'inherit'}; font-weight: ${
 				isBold ? 'bold' : 'normal'
 			}; text-transform: ${
 				isLowerCase ? 'lowercase' : 'none'
@@ -416,7 +424,12 @@ function resolveTooltipTemplate(
 ) {
 	const tokenBag = buildTooltipTokenData(d, config, dataRender);
 	const { floored, ...substitutionBag } = tokenBag;
-	const styledTemplate = styleTooltipString(template, d.color, false);
+	const styledTemplate = styleTooltipString(
+		template,
+		d.color,
+		false,
+		d.tokenColors
+	);
 	const body = formatTooltipString(styledTemplate)(substitutionBag);
 	return escapeTooltipFloor(body, floored);
 }
@@ -454,7 +467,12 @@ const getTooltipFormat = (
 				.replace(/%1\$s/g, '{{column}}')
 				.replace(/%2\$s/g, '{{value}}')
 				.replace(/%3\$s/g, '{{row}}');
-			const styledFormat = styleTooltipString(reformat, d.color);
+			const styledFormat = styleTooltipString(
+				reformat,
+				d.color,
+				true,
+				d.tokenColors
+			);
 			const format = formatTooltipString(styledFormat);
 			return format({ column: category, value: datum, row: x });
 		}
@@ -468,7 +486,12 @@ const getTooltipFormat = (
 			.replace(/%1\$s/g, '{{column}}')
 			.replace(/%2\$s/g, '{{value}}')
 			.replace(/%3\$s/g, '{{row}}');
-		const styledFormat = styleTooltipString(reformat, d.color);
+		const styledFormat = styleTooltipString(
+			reformat,
+			d.color,
+			true,
+			d.tokenColors
+		);
 		const format = formatTooltipString(styledFormat);
 		return escapeTooltipFloor(
 			format({ column: category, value: datum, row: x }),

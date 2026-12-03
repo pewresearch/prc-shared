@@ -7,10 +7,16 @@ import type { Pattern, PatternSpec } from '../types/pattern';
  * Category names are human-readable labels. A raw label with a space or
  * punctuation makes `url(#...)` unresolvable, so the mark paints nothing.
  *
+ * Ids are document-wide. When two charts on one page define the same id,
+ * every mark paints from the first def, and a def inside a hidden chart
+ * paints nothing. Pass the chart's own `scope` to keep its ids apart.
+ *
  * @param category Color-domain key.
+ * @param scope    Per-chart suffix from `useSeriesPatternScope`.
  */
-export function seriesPatternId(category: string): string {
-	return `series-pattern-${patternSlug(category)}`;
+export function seriesPatternId(category: string, scope = ''): string {
+	const id = `series-pattern-${patternSlug(category)}`;
+	return scope ? `${id}-${scope}` : id;
 }
 
 /**
@@ -40,7 +46,7 @@ function patternSlug(category: string): string {
 export function isHatchingPattern(
 	pattern: Pattern | null | undefined
 ): pattern is Exclude<Pattern, 'solid'> {
-	if (pattern == null || pattern === 'solid') {
+	if (pattern === null || pattern === undefined || pattern === 'solid') {
 		return false;
 	}
 
@@ -74,14 +80,16 @@ export function resolvePatternSpec(
  *
  * @param style    Resolved paint for the mark.
  * @param category Color-domain key.
+ * @param scope    Per-chart suffix, matching the chart's `SeriesPatternDefs`.
  */
 export function resolvePatternFill(
 	style: CategoryStyle | null | undefined,
-	category: string
+	category: string,
+	scope = ''
 ): string | undefined {
 	if (!isHatchingPattern(style?.pattern)) {
 		return style?.fill;
 	}
 
-	return `url(#${seriesPatternId(category)})`;
+	return `url(#${seriesPatternId(category, scope)})`;
 }

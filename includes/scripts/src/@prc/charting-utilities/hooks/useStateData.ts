@@ -9,6 +9,8 @@ export const fipsToStateAbbr = stateAbbreviations as Record<string, string>;
 
 const fipsToAbbr = fipsToStateAbbr;
 
+const DISTRICT_OF_COLUMBIA_FIPS = '11';
+
 // Reverse lookup built once at module load: abbreviation -> FIPS.
 const abbrToFIPS = Object.entries(fipsToAbbr).reduce(
 	(acc, [fips, abbr]) => {
@@ -54,6 +56,11 @@ export interface UseStateGridDataArgs {
 	grid: StateGridColumn[];
 	/** Chart table rows (passed through as-is — same as BlockUSA / HexUSA). */
 	rows: FlatData[];
+	/**
+	 * When `false`, DC is removed and the states to its left in the same row
+	 * move one cell right. Defaults to `true`.
+	 */
+	showDistrictOfColumbia?: boolean;
 }
 
 /**
@@ -142,26 +149,60 @@ export function useStateData({
 }
 
 /**
+ * Remove DC from the grid. The states to the left of DC in its row move one
+ * cell right so the row has no gap.
+ *
+ * @param grid Grid columns from heatmap.json.
+ */
+function withoutDistrictOfColumbia(grid: StateGridColumn[]): StateGridColumn[] {
+	const dcCol = grid.findIndex((column) =>
+		column.bins.some(
+			(bin) => bin.fips?.toString() === DISTRICT_OF_COLUMBIA_FIPS
+		)
+	);
+	if (dcCol === -1) return grid;
+	const dcRow = grid[dcCol].bins.findIndex(
+		(bin) => bin.fips?.toString() === DISTRICT_OF_COLUMBIA_FIPS
+	);
+	return grid.map((column, col) => {
+		if (col > dcCol) return column;
+		const bins = [...column.bins];
+		const source = col === 0 ? null : grid[col - 1].bins[dcRow];
+		bins[dcRow] =
+			source && source.id
+				? { ...source, bin: column.bins[dcRow].bin }
+				: { bin: column.bins[dcRow].bin, count: 0 };
+		return { ...column, bins };
+	});
+}
+
+/**
  * Join FlatData rows onto block/hex grid bins (heatmap.json layout).
  *
  * Shared by `BlockUSA` and `HexUSA`.
  *
- * @param root0      Hook arguments.
- * @param root0.grid Grid columns from heatmap.json.
- * @param root0.rows Chart table rows.
+ * @param root0                        Hook arguments.
+ * @param root0.grid                   Grid columns from heatmap.json.
+ * @param root0.rows                   Chart table rows.
+ * @param root0.showDistrictOfColumbia Set to `false` to remove DC and close its gap.
  */
-export function useStateGridData({ grid, rows }: UseStateGridDataArgs) {
-	return useMemo(
-		() =>
-			grid.map((column) => ({
-				...column,
-				bins: column.bins.map((bin) => {
-					const binFIPS = bin.fips?.toString();
-					const binName = bin.name;
-					const binData = findStateDataRow(rows, binFIPS, binName);
-					return { ...bin, ...binData };
-				}),
-			})),
-		[grid, rows]
-	);
+export function useStateGridData({
+	grid,
+	rows,
+	showDistrictOfColumbia = true,
+}: UseStateGridDataArgs) {
+	return useMemo(() => {
+		const layout = showDistrictOfColumbia
+			? grid
+			: withoutDistrictOfColumbia(grid);
+		return layout.map((column) => ({
+			...column,
+			bins: column.bins.map((bin) => {
+				const binFIPS = bin.fips?.toString();
+				const binName = bin.name;
+				const binData = findStateDataRow(rows, binFIPS, binName);
+				return { ...bin, ...binData };
+			}),
+		}));
+	}, [grid, rows, showDistrictOfColumbia]);
 }
