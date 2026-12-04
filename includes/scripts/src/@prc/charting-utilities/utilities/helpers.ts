@@ -1,4 +1,5 @@
-import { timeParse } from 'd3-time-format';
+import { utcParse } from 'd3-time-format';
+import { parseChartDate } from './chartDates';
 
 // Convert human-readable date format to d3 format
 const convertToD3Format = (
@@ -383,14 +384,14 @@ const newDateByFormat = (
 	// First, try to use the provided format if available
 	const d3InputFormat = convertToD3Format(format);
 	if (d3InputFormat) {
-		const parser = timeParse(d3InputFormat);
+		const parser = utcParse(d3InputFormat);
 		parsedDate = parser(date);
 	}
 
 	// If that didn't work, try each fallback format until one works
 	if (!parsedDate) {
 		for (const formatPattern of INPUT_DATE_FORMATS) {
-			const parser = timeParse(formatPattern);
+			const parser = utcParse(formatPattern);
 			parsedDate = parser(date);
 			if (parsedDate) {
 				break;
@@ -398,9 +399,8 @@ const newDateByFormat = (
 		}
 	}
 
-	// Fallback to native Date parsing if d3 parsing fails
 	if (!parsedDate) {
-		parsedDate = new Date(date);
+		parsedDate = parseChartDate(date);
 	}
 
 	return parsedDate;

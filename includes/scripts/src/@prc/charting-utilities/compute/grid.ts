@@ -1,5 +1,6 @@
 import { ScaleLinear, ScaleTime, ScaleBand, ScalePoint } from 'd3-scale';
 import { independentAxis, dependentAxis } from '../types/configTypes';
+import { newDateByFormat } from '../utilities/helpers';
 import { bandTimeTicks, isBandScale } from './bandTimeTicks';
 
 export const getGridProps = (
@@ -18,11 +19,11 @@ export const getGridProps = (
 	if (config.scale === 'time' && config.tickValues) {
 		tickValues = isBandScale(scale)
 			? bandTimeTicks(config.tickValues, scale, inputDateFormat)
-			: config.tickValues.map((t) => {
-					const date = new Date(t);
-					date.setDate(date.getDate() + 1);
-					return date;
-				});
+			: config.tickValues.map((t) =>
+					t instanceof Date
+						? t
+						: newDateByFormat(String(t), inputDateFormat)
+				);
 	}
 	return {
 		scale,

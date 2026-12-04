@@ -7,7 +7,7 @@ import {
 } from '../utilities/formatMinDisplayValue';
 import { Tooltip } from '../types/tooltip';
 import { Map } from '../types/map';
-import { timeFormat } from 'd3-time-format';
+import { utcFormat } from 'd3-time-format';
 import type { FlatData } from '../types/flatData';
 import { localPoint } from '@visx/event';
 import type { EventType } from '@visx/event/lib/types';
@@ -320,7 +320,7 @@ const getTooltipHeaderFormat = (
 	config: Tooltip
 ) => {
 	// if d.x is a date, format it
-	const d3DateFormat = timeFormat(config.dateFormat);
+	const d3DateFormat = utcFormat(config.dateFormat);
 	const x = d.x instanceof Date ? d3DateFormat(d.x) : d.x;
 	// if d.category is a date, format it
 	const category =
@@ -352,7 +352,7 @@ function buildTooltipTokenData(
 	value: string | number;
 	floored: string | null;
 } {
-	const d3DateFormat = timeFormat(config.dateFormat);
+	const d3DateFormat = utcFormat(config.dateFormat);
 	const row = d.x instanceof Date ? d3DateFormat(d.x) : d.x;
 	const column =
 		d.category instanceof Date ? d3DateFormat(d.category) : d.category;

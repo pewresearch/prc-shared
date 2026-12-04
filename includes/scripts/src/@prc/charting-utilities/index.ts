@@ -84,16 +84,14 @@ export type {
 // Pure utilities
 export { DEFAULT_FONT_FAMILY } from './utilities/defaultFontFamily';
 export { default as baseConfig } from './utilities/baseConfig';
-export { orderRows } from './utilities/orderRows';
-export type { OrderRowsOptions } from './utilities/orderRows';
+export { orderRows, type OrderRowsOptions } from './utilities/orderRows';
 export {
 	randomDataPoints,
 	randomDate,
 	randomDataTime,
 	randomDataPointsCountries,
 } from './utilities/randomData';
-export { dodge } from './utilities/dodge';
-export type { DodgeCircle, DodgeOptions } from './utilities/dodge';
+export { dodge, type DodgeCircle, type DodgeOptions } from './utilities/dodge';
 export {
 	abbreviateNumber,
 	labelFill,
@@ -174,6 +172,8 @@ export {
 export { getLinearValueDataExtent } from './utilities/getLinearValueDataExtent';
 export { resolveLinearScaleDomain } from './utilities/resolveLinearScaleDomain';
 export { resolveTimeScaleDomain } from './utilities/resolveTimeScaleDomain';
+export * from './utilities/chartDates';
+export { createTimeScale } from './compute/timeScale';
 export { DataContext, DataProvider } from './utilities/DataContext';
 export type { LegendItemsController } from './utilities/DataContext';
 export {
@@ -344,8 +344,7 @@ export type {
 	ComputeGridHeightArgs,
 	ResolveEffectiveColumnsArgs,
 } from './compute/panelLayout';
-export { resolvePanelRect } from './compute/panelRect';
-export type { PanelLike } from './compute/panelRect';
+export { resolvePanelRect, type PanelLike } from './compute/panelRect';
 export {
 	getPositioningScale,
 	scalePositionToDisplay,
@@ -372,6 +371,7 @@ export { linearBarSpan, linearBarBaseline } from './compute/linearBarSpan';
 export {
 	computeColumnBarRects,
 	resolveBandDomain,
+	bandKey,
 	computeHorizontalBarRects,
 	computeBarPanelHeight,
 } from './compute/barRects';

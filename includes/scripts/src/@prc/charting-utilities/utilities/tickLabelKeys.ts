@@ -9,6 +9,8 @@
  * `generateElementKey` scopes a data label by its group value.
  */
 
+import { chartDateToInstantInZone } from './chartDates';
+
 export type TickLabelEntry = string | Record<string, any>;
 export type TickLabelEntries = Record<string, TickLabelEntry>;
 
@@ -23,8 +25,12 @@ export function generateTickLabelKey(
 	tickValue: unknown,
 	panelKey?: string | null
 ): string {
+	// Time ticks are chart Dates (UTC calendar days). Key them by the
+	// authoring-zone instant of that day, the way the editor saves them.
 	const tick =
-		tickValue instanceof Date ? tickValue.toISOString() : String(tickValue);
+		tickValue instanceof Date
+			? chartDateToInstantInZone(tickValue).toISOString()
+			: String(tickValue);
 	return panelKey ? `${tick}::${panelKey}` : tick;
 }
 

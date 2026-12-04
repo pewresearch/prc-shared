@@ -1,27 +1,7 @@
+import { calendarDate, parseChartDate } from './chartDates';
+
 type TimeDomainInput = Date | number | string | null | undefined;
 type TimeDomainPair = [Date, Date];
-
-const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
-
-/**
- * Parse an ISO `YYYY-MM-DD` string as a LOCAL date. `new Date('2000-01-01')`
- * parses as UTC midnight, which renders as Dec 31 1999 in negative UTC
- * offsets — a whole-year drift for year-granularity axes.
- *
- * @param value
- */
-function parseIsoDateLocal(value: string): Date | null {
-	const match = ISO_DATE_PATTERN.exec(value);
-	if (!match) {
-		return null;
-	}
-	const date = new Date(
-		Number(match[1]),
-		Number(match[2]) - 1,
-		Number(match[3])
-	);
-	return Number.isNaN(date.getTime()) ? null : date;
-}
 
 /**
  * Convert an author-set config domain entry to a Date.
@@ -42,11 +22,7 @@ function toExplicitConfigDate(value: TimeDomainInput): Date | null {
 		if (Number.isFinite(Number(value))) {
 			return null;
 		}
-		const isoDate = parseIsoDateLocal(value.trim());
-		if (isoDate) {
-			return isoDate;
-		}
-		const date = new Date(value);
+		const date = parseChartDate(value);
 		return Number.isNaN(date.getTime()) ? null : date;
 	}
 
@@ -63,14 +39,16 @@ function toValidDate(value: TimeDomainInput): Date | null {
 	if (typeof value === 'number' && Number.isFinite(value)) {
 		// Year-granularity data passes calendar years (e.g. 2000).
 		const date =
-			Math.abs(value) < 10000 ? new Date(value, 0, 1) : new Date(value);
+			Math.abs(value) < 10000
+				? calendarDate(value, 0, 1)
+				: new Date(value);
 		return Number.isNaN(date.getTime()) ? null : date;
 	}
 
 	if (typeof value === 'string' && value.trim() !== '') {
 		const asNumber = Number(value);
 		if (Number.isFinite(asNumber) && Math.abs(asNumber) < 10000) {
-			const date = new Date(asNumber, 0, 1);
+			const date = calendarDate(asNumber, 0, 1);
 			return Number.isNaN(date.getTime()) ? null : date;
 		}
 	}

@@ -8,7 +8,7 @@ import { stripRichText } from '../utilities/richText';
 import { bandTimeTicks, isBandScale } from './bandTimeTicks';
 import { resolveTickLabelEntry } from '../utilities/tickLabelKeys';
 import type { TickLabelEntries } from '../utilities/tickLabelKeys';
-import { timeFormat, timeParse } from 'd3-time-format';
+import { utcFormat } from 'd3-time-format';
 import { independentAxis, dependentAxis } from '../types/configTypes';
 import { AxisScale, AxisScaleOutput } from '@visx/axis';
 
@@ -19,46 +19,6 @@ const replaceStraightQuotesWithFancy = (dateFormat: string) => {
 	// eg. '18 -> \u201918
 	return dateFormat.replace("'%y", '\u2019%y');
 };
-
-// Convert human-readable date format to d3 format
-const convertToD3Format = (
-	format: string | null | undefined
-): string | null => {
-	if (!format) return null;
-
-	// Map of human-readable formats to d3 formats
-	const formatMap: Record<string, string> = {
-		'YYYY-MM-DD': '%Y-%m-%d',
-		'YYYY-MM': '%Y-%m',
-		'MM/DD/YYYY': '%m/%d/%Y',
-		'MM/YYYY': '%m/%Y',
-		'DD/MM/YYYY': '%d/%m/%Y',
-		YYYY: '%Y',
-		MM: '%m',
-		'MM/DD': '%m/%d',
-		'DD/MM': '%d/%m',
-	};
-
-	return formatMap[format] || null;
-};
-
-// Common date format patterns for parsing input strings (fallback)
-// These are the base formats that incoming date strings might use
-const INPUT_DATE_FORMATS = [
-	'%m-%Y', // '08-2000'
-	'%Y-%m', // '2000-08'
-	'%Y', // '2000'
-	'%m/%Y', // '08/2000'
-	'%Y/%m', // '2000/08'
-	'%m-%d-%Y', // '08-15-2000'
-	'%Y-%m-%d', // '2000-08-15'
-	'%m/%d/%Y', // '08/15/2000'
-	'%Y/%m/%d', // '2000/08/15'
-	'%B %Y', // 'August 2000'
-	'%b %Y', // 'Aug 2000'
-	'%B %d, %Y', // 'August 15, 2000'
-	'%b %d, %Y', // 'Aug 15, 2000'
-];
 
 const formatTicks = (
 	config: independentAxis | dependentAxis,
@@ -94,41 +54,13 @@ const formatTicks = (
 	if (config.scale === 'time') {
 		config = config as independentAxis;
 
-		// Parse the date string if t is a string, otherwise use it as a Date
-		let dateValue: Date;
-		if (typeof t === 'string') {
-			let parsedDate: Date | null = null;
-
-			// First, try to use the provided inputDateFormat if available
-			const d3InputFormat = convertToD3Format(inputDateFormat);
-			if (d3InputFormat) {
-				const parser = timeParse(d3InputFormat);
-				parsedDate = parser(t);
-			}
-
-			// If that didn't work, try each fallback format until one works
-			if (!parsedDate) {
-				for (const format of INPUT_DATE_FORMATS) {
-					const parser = timeParse(format);
-					parsedDate = parser(t);
-					if (parsedDate) {
-						break;
-					}
-				}
-			}
-
-			if (parsedDate) {
-				dateValue = parsedDate;
-			} else {
-				// Fallback to native Date parsing if d3 parsing fails
-				dateValue = new Date(t);
-			}
-		} else {
-			dateValue = t as Date;
-		}
+		const dateValue =
+			typeof t === 'string'
+				? newDateByFormat(t, inputDateFormat)
+				: (t as Date);
 
 		// Format the parsed date using the output format
-		const d3DateFormat = timeFormat(
+		const d3DateFormat = utcFormat(
 			replaceStraightQuotesWithFancy(config.dateFormat)
 		);
 

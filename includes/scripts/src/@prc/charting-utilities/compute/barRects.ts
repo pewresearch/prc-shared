@@ -1,6 +1,17 @@
 import { scaleBand, scaleLinear } from '@visx/scale';
+import { chartDateToString } from '../utilities/chartDates';
 import type { FlatData } from '../types/flatData';
 import type { SmallMultiplesPanel } from './facetDataByColumn';
+
+/**
+ * Band scale entry for a row's x. A Date row keys by its calendar day, since
+ * `String(date)` depends on the viewer's zone.
+ *
+ * @param x Row x value.
+ */
+export function bandKey(x: unknown): string {
+	return x instanceof Date ? chartDateToString(x) : String(x);
+}
 
 export type ColumnBarRect = {
 	key: string;
@@ -35,7 +46,7 @@ export function resolveBandDomain(
 	const domain: string[] = [];
 	for (const series of seriesList) {
 		for (const row of series.rows) {
-			const key = String(row.x);
+			const key = bandKey(row.x);
 			if (!seen.has(key)) {
 				seen.add(key);
 				domain.push(key);
@@ -83,7 +94,7 @@ export function computeColumnBarRects({
 
 	const bars: ColumnBarRect[] = [];
 	for (const row of rows) {
-		const key = String(row.x);
+		const key = bandKey(row.x);
 		const barX = xScale(key);
 		if (barX === undefined) {
 			continue;
@@ -196,7 +207,7 @@ export function computeHorizontalBarRects({
 
 	const bars: HorizontalBarRect[] = [];
 	for (const row of rows) {
-		const key = String(row.x);
+		const key = bandKey(row.x);
 		const barY = yScale(key);
 		if (barY === undefined) {
 			continue;
