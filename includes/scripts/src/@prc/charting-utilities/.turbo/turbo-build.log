@@ -5,12 +5,12 @@
 Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
   npx update-browserslist-db@latest
   Why you should do it regularly: https://github.com/browserslist/update-db#readme
-asset [1m[32mindex.js[39m[22m 156 KiB [1m[32m[emitted][39m[22m [1m[32m[minimized][39m[22m (name: index)
+asset [1m[32mindex.js[39m[22m 158 KiB [1m[32m[emitted][39m[22m [1m[32m[minimized][39m[22m (name: index)
 asset [1m[32mindex.asset.php[39m[22m 115 bytes [1m[32m[emitted][39m[22m (name: index)
-Entrypoint [1mindex[39m[22m 156 KiB = [1m[32mindex.js[39m[22m 156 KiB [1m[32mindex.asset.php[39m[22m 115 bytes
-orphan modules 431 KiB [1m[33m[orphan][39m[22m 300 modules
+Entrypoint [1mindex[39m[22m 158 KiB = [1m[32mindex.js[39m[22m 158 KiB [1m[32mindex.asset.php[39m[22m 115 bytes
+orphan modules 438 KiB [1m[33m[orphan][39m[22m 302 modules
 runtime modules 670 bytes 3 modules
-built modules 419 KiB [1m[33m[built][39m[22m
-  [1m./index.js + 204 modules[39m[22m 398 KiB [1m[31m[not cacheable][39m[22m [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+built modules 426 KiB [1m[33m[built][39m[22m
+  [1m./index.js + 206 modules[39m[22m 405 KiB [1m[31m[not cacheable][39m[22m [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
   [1m../../../../../../../node_modules/d3-regression/dist/d3-regression.js[39m[22m 21.4 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
-webpack 5.106.2 compiled [1m[32msuccessfully[39m[22m in 9179 ms
+webpack 5.106.2 compiled [1m[32msuccessfully[39m[22m in 7249 ms

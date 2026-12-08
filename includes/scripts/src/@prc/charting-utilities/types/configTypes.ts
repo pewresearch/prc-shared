@@ -30,6 +30,7 @@ import { AnnotationsConfig, TextAnnotation, MetadataText } from './text';
 import { DrawingsConfig } from './drawings';
 import { BeeSwarm } from './beeSwarm';
 import { Treemap } from './treemap';
+import { Marimekko } from './marimekko';
 import { Sankey } from './sankey';
 import { SmallMultiples } from './smallMultiples';
 import { Waffle } from './waffle';
@@ -72,6 +73,7 @@ type BaseConfig = {
 	annotations: AnnotationsConfig;
 	drawings: DrawingsConfig;
 	treemap: Treemap;
+	marimekko: Marimekko;
 	sankey: Sankey;
 	smallMultiples: SmallMultiples;
 	waffle: Waffle;
@@ -113,6 +115,7 @@ export type {
 	MetadataText,
 	DrawingsConfig,
 	Treemap,
+	Marimekko,
 	Sankey,
 	SmallMultiples,
 	Waffle,

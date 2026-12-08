@@ -14,6 +14,7 @@ export const SERIES_MASK_CHART_TYPES: readonly ChartLayoutType[] = [
 	'pie',
 	'waffle',
 	'treemap',
+	'marimekko',
 	'dot-plot',
 	'radar',
 	'bee-swarm',

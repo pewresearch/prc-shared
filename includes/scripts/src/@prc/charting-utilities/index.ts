@@ -72,13 +72,11 @@ export {
 	useStateGridData,
 	findStateDataRow,
 	fipsToStateAbbr,
-} from './hooks/useStateData';
-export type {
-	UseStateDataArgs,
-	UseStateDataResult,
-	UseStateGridDataArgs,
-	StateGridBin,
-	StateGridColumn,
+	type UseStateDataArgs,
+	type UseStateDataResult,
+	type UseStateGridDataArgs,
+	type StateGridBin,
+	type StateGridColumn,
 } from './hooks/useStateData';
 
 // Pure utilities
@@ -121,10 +119,8 @@ export {
 export {
 	generateTickLabelKey,
 	resolveTickLabelEntry,
-} from './utilities/tickLabelKeys';
-export type {
-	TickLabelEntries,
-	TickLabelEntry,
+	type TickLabelEntries,
+	type TickLabelEntry,
 } from './utilities/tickLabelKeys';
 export {
 	layoutRichTextLines,
@@ -189,11 +185,9 @@ export {
 	dragGestureAllowsSync,
 	releasePointerCaptureSafely,
 	stepDragGesture,
-} from './utilities/dragGesture';
-export type {
-	DragGestureEvent,
-	DragGesturePhase,
-	DragGestureState,
+	type DragGestureEvent,
+	type DragGesturePhase,
+	type DragGestureState,
 } from './utilities/dragGesture';
 export {
 	alignItemsFromVerticalAnchor,
@@ -201,11 +195,9 @@ export {
 	dominantBaselineFromVerticalAnchor,
 	legendLabelTextStyle,
 	resolveLegendTextAnchor,
-} from './utilities/legendTextLayout';
-export type {
-	LegendTextAnchor,
-	LegendTextLayoutInput,
-	LegendVerticalAnchor,
+	type LegendTextAnchor,
+	type LegendTextLayoutInput,
+	type LegendVerticalAnchor,
 } from './utilities/legendTextLayout';
 export { createTopologyLoader } from './utilities/loadTopology';
 export { createLazyComponent } from './utilities/lazyComponent';
@@ -254,10 +246,8 @@ export type {
 export {
 	generateSegmentKey,
 	resolveSegmentPaint,
-} from './utilities/resolveSegmentPaint';
-export type {
-	SegmentPaint,
-	SegmentPaintDefaults,
+	type SegmentPaint,
+	type SegmentPaintDefaults,
 } from './utilities/resolveSegmentPaint';
 export { resolveGhostStroke } from './utilities/resolveGhostStroke';
 export type {
@@ -304,11 +294,9 @@ export {
 	getGroupPositioningHorizontal,
 	getGroupPositioningVertical,
 	getGroupPositioningPie,
-} from './compute/data';
-export type {
-	GroupedData,
-	GroupPositioning,
-	PieGroupPositioning,
+	type GroupedData,
+	type GroupPositioning,
+	type PieGroupPositioning,
 } from './compute/data';
 export { selectPlotRows, canonicalRowValue } from './compute/selectPlotRows';
 export { getGroupColorDomain } from './compute/groupColorDomain';
@@ -374,13 +362,11 @@ export {
 	bandKey,
 	computeHorizontalBarRects,
 	computeBarPanelHeight,
-} from './compute/barRects';
-export type {
-	ColumnBarRect,
-	ComputeColumnBarRectsArgs,
-	HorizontalBarRect,
-	ComputeHorizontalBarRectsArgs,
-	ComputeBarPanelHeightArgs,
+	type ColumnBarRect,
+	type ComputeColumnBarRectsArgs,
+	type HorizontalBarRect,
+	type ComputeHorizontalBarRectsArgs,
+	type ComputeBarPanelHeightArgs,
 } from './compute/barRects';
 export {
 	computeWaffleCells,
@@ -419,6 +405,11 @@ export { computeHemicycleBarSegments } from './compute/seatBarSegments';
 export type { HemicycleBarSegment } from './compute/seatBarSegments';
 export { computeHemicycleSquareScale } from './compute/seatSquareScale';
 export { hemicycleTooltipPoint } from './compute/seatTooltipPoint';
+export {
+	computeMosaicRects,
+	type MosaicColumn,
+	type MosaicSegment,
+} from './compute/mosaicRects';
 export { computeHeatMapTableCells } from './compute/tableCells';
 export type {
 	HeatMapTableCell,
@@ -431,6 +422,12 @@ export type {
 	HeatMapTableLayout,
 } from './compute/tableColumnLayout';
 export { resolveNodeShapeColors } from './compute/nodes';
+export {
+	arrowReplacesDot,
+	computeArrowConnector,
+	resolveArrowEndpoints,
+	resolveConnectorStyle,
+} from './compute/arrowConnector';
 export {
 	buildBeeswarmGroupCenters,
 	computeBeeswarmForce,

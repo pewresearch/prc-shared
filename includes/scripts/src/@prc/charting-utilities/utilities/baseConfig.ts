@@ -316,6 +316,10 @@ const baseConfig: BaseConfig = {
 	},
 	dotPlot: {
 		connectPoints: true,
+		connectorStyle: 'line',
+		arrowHeadLength: 10,
+		arrowHeadWidth: 10,
+		arrowShowStartNode: false,
 		connectingLine: {
 			stroke: '#e6e7e8',
 			strokeWidth: 6,
@@ -569,6 +573,12 @@ const baseConfig: BaseConfig = {
 		opacityRange: [0.4, 1],
 		borderRadius: 0,
 		showValues: false,
+	},
+	marimekko: {
+		widthKey: null,
+		stackMode: 'percent',
+		columnGap: 2,
+		segmentGap: 2,
 	},
 	sankey: {
 		nodeAlign: 'justify',

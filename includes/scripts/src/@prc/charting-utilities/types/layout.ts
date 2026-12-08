@@ -21,6 +21,7 @@ export type ChartLayoutType =
 	| 'map-world-orthographic'
 	| 'map-europe'
 	| 'treemap'
+	| 'marimekko'
 	| 'sankey'
 	| 'radar'
 	| 'small-multiples'
