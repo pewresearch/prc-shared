@@ -169,6 +169,13 @@ export type Legend = {
 		labelPosition: 'inside' | 'outside';
 	};
 
+	// Spike-legend config — consumed when dataRender.mapStyle === 'spike'.
+	// Replaces the threshold/ordinal/linear legend with reference spikes.
+	spikeLegend?: {
+		/** Specific values to render as legend spikes. Empty = auto = quarter, half, and max. */
+		refValues: number[];
+	};
+
 	/**
 	 * Layout mode for the legend as a whole.
 	 *

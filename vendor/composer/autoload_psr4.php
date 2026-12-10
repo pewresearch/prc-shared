@@ -19,6 +19,7 @@ return array(
     'Psr\\Container\\' => array($vendorDir . '/psr/container/src'),
     'Psr\\Clock\\' => array($vendorDir . '/psr/clock/src'),
     'PRC\\Primitives\\Signed_Fetch\\' => array($vendorDir . '/prc/primitives/src/signed-fetch'),
+    'PRC\\Primitives\\REST_Privacy\\' => array($vendorDir . '/prc/primitives/src/rest-privacy'),
     'PRC\\Primitives\\Post_Publish_Pipeline\\' => array($vendorDir . '/prc/primitives/src/post-publish-pipeline'),
     'PRC\\Primitives\\HTML_Processors\\' => array($vendorDir . '/prc/primitives/src/html-processors'),
     'PRC\\Primitives\\Feature_Flags\\' => array($vendorDir . '/prc/primitives/src/feature-flags'),

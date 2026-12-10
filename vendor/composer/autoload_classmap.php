@@ -485,6 +485,8 @@ return array(
     'PRC\\Primitives\\Post_Publish_Pipeline\\Post_Resolution\\Resolved_Post_URL' => $vendorDir . '/prc/primitives/src/post-publish-pipeline/Post_Resolution/Resolved_Post_URL.php',
     'PRC\\Primitives\\Post_Publish_Pipeline\\Post_Resolution\\Unresolved_Post_URL' => $vendorDir . '/prc/primitives/src/post-publish-pipeline/Post_Resolution/Unresolved_Post_URL.php',
     'PRC\\Primitives\\Post_Publish_Pipeline\\Pre_Publish' => $vendorDir . '/prc/primitives/src/post-publish-pipeline/Pre_Publish.php',
+    'PRC\\Primitives\\REST_Privacy\\Private_Posts_Controller' => $vendorDir . '/prc/primitives/src/rest-privacy/Private_Posts_Controller.php',
+    'PRC\\Primitives\\REST_Privacy\\Private_Terms_Controller' => $vendorDir . '/prc/primitives/src/rest-privacy/Private_Terms_Controller.php',
     'PRC\\Primitives\\Signed_Fetch\\Signed_Fetch' => $vendorDir . '/prc/primitives/src/signed-fetch/Signed_Fetch.php',
     'Pdo\\Dblib' => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Pdo/Dblib.php',
     'Pdo\\Firebird' => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Pdo/Firebird.php',

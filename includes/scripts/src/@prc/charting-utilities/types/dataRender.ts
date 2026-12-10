@@ -19,7 +19,9 @@ export type DataRender = {
 	// 'bubble' draws scaleSqrt-sized circles at each feature's centroid with the
 	// polygon as decorative context. Only applies to map types in
 	// BUBBLE_MAP_CHART_TYPES (states/counties/CBSA/world — not block/hex).
-	mapStyle?: 'choropleth' | 'bubble' | 'geo-points';
+	// 'spike' draws a linearly scaled triangle at each centroid instead; it
+	// applies to SPIKE_MAP_CHART_TYPES (states/counties/CBSA/flat world).
+	mapStyle?: 'choropleth' | 'bubble' | 'spike' | 'geo-points';
 	xFormat?:
 		| 'YYYY-MM-DD'
 		| 'YYYY-MM'

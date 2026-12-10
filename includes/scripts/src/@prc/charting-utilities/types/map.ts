@@ -66,6 +66,20 @@ export type Map = {
 		stroke: string;
 		strokeWidth: number;
 	};
+	// Spike-mode styling — consumed when dataRender.mapStyle === 'spike'.
+	spike?: {
+		/** Pixel height of the tallest spike. */
+		maxHeight: number;
+		/** Pixel width of each spike's base. */
+		width: number;
+		/** Optional shared upper bound for spike-height scales. */
+		maxValue?: number;
+		/** Fill opacity; the outline stays solid so overlapping spikes read. */
+		opacity: number;
+		/** Outline color. Defaults to the series color. */
+		stroke?: string;
+		strokeWidth: number;
+	};
 	/**
 	 * Explicit lat/lon point overlay. Used when dataRender.mapStyle === 'geo-points'
 	 * (regional bubbles, locator markers) instead of joining rows to topology features.

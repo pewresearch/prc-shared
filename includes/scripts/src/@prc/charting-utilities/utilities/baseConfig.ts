@@ -291,6 +291,9 @@ const baseConfig: BaseConfig = {
 			layout: 'stacked',
 			labelPosition: 'outside',
 		},
+		spikeLegend: {
+			refValues: [],
+		},
 	},
 	bar: {
 		hasRectStroke: false,
@@ -527,6 +530,12 @@ const baseConfig: BaseConfig = {
 			maxRadius: 24,
 			opacity: 0.7,
 			stroke: '#ffffff',
+			strokeWidth: 1,
+		},
+		spike: {
+			maxHeight: 60,
+			width: 7,
+			opacity: 0.3,
 			strokeWidth: 1,
 		},
 		geoPoints: {

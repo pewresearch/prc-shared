@@ -24,6 +24,7 @@ Every public symbol lives under `PRC\Primitives\<Module>`.
 | `src/feature-flags/`         | `PRC\Primitives\Feature_Flags`         | `register_feature_flag`, `is_feature_enabled`, `get_feature_flags_context`, the pure `Evaluator`, and the `ExperimentSource` storage contract                                                        |
 | `src/post-publish-pipeline/` | `PRC\Primitives\Post_Publish_Pipeline` | `boot`, the `prc_platform_on_*` and `prc_platform_async_on_*` lifecycle hooks, `enqueue_async_event`, the pipeline REST fields, and `Post_Resolution\Post_URL_Resolver`                              |
 | `src/concurrency/`           | `PRC\Primitives\Concurrency`           | `Lease`, a per-key options-table lease with a heartbeat; `Claim_Store`, `Options_Claim_Store`, and `Table_Claim_Store`, first-writer-wins claims; `run_once`; `Meta_State`, post meta state machines |
+| `src/rest-privacy/`          | `PRC\Primitives\REST_Privacy`          | `Private_Posts_Controller` and `Private_Terms_Controller`, REST controllers that keep a non-public post type or taxonomy out of the public REST API                                                  |
 
 Callers keep their own post meta and hook callbacks. `DelayedAction` only talks to the scheduler.
 
@@ -69,6 +70,31 @@ strip_block_from_post_content(
 Pass one block name or an array of names. The optional third argument is the `render_block_{name}` priority. The callback gets the parsed block, the ID of the innermost post being rendered, and the `WP_Block` instance. The primitive does not check post types. Put that condition in the callback. Register rules before the page renders, for example on `init`. Several rules can share a block, and any rule that returns `true` removes it.
 
 The rule does not affect a block that a `pre_render_block` filter short-circuits, at any priority. The primitive tracks post content from `render_block_context`, which WordPress only runs for blocks that will render. Call `PostContentBlockFilter::reset()` in test teardown to remove the hooks.
+
+### Private REST controllers
+
+Core treats any `publish` post as world-readable on a `show_in_rest` post type, and any `show_in_rest` taxonomy as world-readable, even when the type is not public. Set a private controller as `rest_controller_class` to require a capability first.
+
+```php
+use PRC\Primitives\REST_Privacy\Private_Posts_Controller;
+use PRC\Primitives\REST_Privacy\Private_Terms_Controller;
+
+register_post_type( 'prc_example', array(
+	'public'                => false,
+	'show_in_rest'          => true,
+	'rest_controller_class' => Private_Posts_Controller::class,
+) );
+
+register_taxonomy( 'prc_example_stage', 'post', array(
+	'public'                => false,
+	'show_in_rest'          => true,
+	'rest_controller_class' => Private_Terms_Controller::class,
+) );
+```
+
+`Private_Posts_Controller` requires the post type's `edit_posts` capability for collection and single reads. `Private_Terms_Controller` requires the taxonomy's `assign_terms` capability, which maps to `edit_posts` by default. Anonymous requests get 401 and users without the capability get 403, including requests with `context=view`, `_fields`, and `_embed`. Writes keep core's checks. Authors and above still load these objects in the block editor.
+
+These controllers gate the objects. They do not gate registered meta on public types. For that, set `show_in_rest` meta `context` to `edit` in the schema.
 
 ### Feature flags
 

@@ -764,7 +764,7 @@
             "dist": {
                 "type": "path",
                 "url": "primitives",
-                "reference": "4ebb8838e69130a66e452919b708f736f4e14bf4"
+                "reference": "11d6519b828a6d9e387c6a289839dfd61186ad1b"
             },
             "require": {
                 "dougsisk/laravel-country-state": "^5.0",
@@ -780,7 +780,8 @@
                     "PRC\\Primitives\\Feature_Flags\\": "src/feature-flags/",
                     "PRC\\Primitives\\Post_Publish_Pipeline\\": "src/post-publish-pipeline/",
                     "PRC\\Primitives\\Signed_Fetch\\": "src/signed-fetch/",
-                    "PRC\\Primitives\\Concurrency\\": "src/concurrency/"
+                    "PRC\\Primitives\\Concurrency\\": "src/concurrency/",
+                    "PRC\\Primitives\\REST_Privacy\\": "src/rest-privacy/"
                 },
                 "files": [
                     "src/block-utils/functions.php",

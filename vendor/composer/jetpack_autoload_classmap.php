@@ -1950,6 +1950,14 @@ return array(
 		'version' => '2.4.0.0',
 		'path'    => $vendorDir . '/prc/primitives/src/post-publish-pipeline/Pre_Publish.php'
 	),
+	'PRC\\Primitives\\REST_Privacy\\Private_Posts_Controller' => array(
+		'version' => '2.4.0.0',
+		'path'    => $vendorDir . '/prc/primitives/src/rest-privacy/Private_Posts_Controller.php'
+	),
+	'PRC\\Primitives\\REST_Privacy\\Private_Terms_Controller' => array(
+		'version' => '2.4.0.0',
+		'path'    => $vendorDir . '/prc/primitives/src/rest-privacy/Private_Terms_Controller.php'
+	),
 	'PRC\\Primitives\\Signed_Fetch\\Signed_Fetch' => array(
 		'version' => '2.4.0.0',
 		'path'    => $vendorDir . '/prc/primitives/src/signed-fetch/Signed_Fetch.php'

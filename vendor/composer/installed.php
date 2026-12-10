@@ -3,7 +3,7 @@
         'name' => 'pewresearch/prc-shared',
         'pretty_version' => 'dev-trunk',
         'version' => 'dev-trunk',
-        'reference' => '9f07e85d2a31ea39f8bfa4a4098ed98eef1f68dc',
+        'reference' => '432ebfabeae7d24e35527140169de882b0f8a68b',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -112,7 +112,7 @@
         'pewresearch/prc-shared' => array(
             'pretty_version' => 'dev-trunk',
             'version' => 'dev-trunk',
-            'reference' => '9f07e85d2a31ea39f8bfa4a4098ed98eef1f68dc',
+            'reference' => '432ebfabeae7d24e35527140169de882b0f8a68b',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -121,7 +121,7 @@
         'prc/primitives' => array(
             'pretty_version' => '2.4.0',
             'version' => '2.4.0.0',
-            'reference' => '4ebb8838e69130a66e452919b708f736f4e14bf4',
+            'reference' => '11d6519b828a6d9e387c6a289839dfd61186ad1b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../prc/primitives',
             'aliases' => array(),

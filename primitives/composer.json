@@ -16,7 +16,8 @@
 			"PRC\\Primitives\\Feature_Flags\\": "src/feature-flags/",
 			"PRC\\Primitives\\Post_Publish_Pipeline\\": "src/post-publish-pipeline/",
 			"PRC\\Primitives\\Signed_Fetch\\": "src/signed-fetch/",
-			"PRC\\Primitives\\Concurrency\\": "src/concurrency/"
+			"PRC\\Primitives\\Concurrency\\": "src/concurrency/",
+			"PRC\\Primitives\\REST_Privacy\\": "src/rest-privacy/"
 		},
 		"files": [
 			"src/block-utils/functions.php",

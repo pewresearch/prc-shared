@@ -54,6 +54,7 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
             'Psr\\Container\\' => 14,
             'Psr\\Clock\\' => 10,
             'PRC\\Primitives\\Signed_Fetch\\' => 28,
+            'PRC\\Primitives\\REST_Privacy\\' => 28,
             'PRC\\Primitives\\Post_Publish_Pipeline\\' => 37,
             'PRC\\Primitives\\HTML_Processors\\' => 31,
             'PRC\\Primitives\\Feature_Flags\\' => 29,
@@ -134,6 +135,10 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
         'PRC\\Primitives\\Signed_Fetch\\' =>
         array (
             0 => __DIR__ . '/..' . '/prc/primitives/src/signed-fetch',
+        ),
+        'PRC\\Primitives\\REST_Privacy\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/prc/primitives/src/rest-privacy',
         ),
         'PRC\\Primitives\\Post_Publish_Pipeline\\' =>
         array (
@@ -673,6 +678,8 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
         'PRC\\Primitives\\Post_Publish_Pipeline\\Post_Resolution\\Resolved_Post_URL' => __DIR__ . '/..' . '/prc/primitives/src/post-publish-pipeline/Post_Resolution/Resolved_Post_URL.php',
         'PRC\\Primitives\\Post_Publish_Pipeline\\Post_Resolution\\Unresolved_Post_URL' => __DIR__ . '/..' . '/prc/primitives/src/post-publish-pipeline/Post_Resolution/Unresolved_Post_URL.php',
         'PRC\\Primitives\\Post_Publish_Pipeline\\Pre_Publish' => __DIR__ . '/..' . '/prc/primitives/src/post-publish-pipeline/Pre_Publish.php',
+        'PRC\\Primitives\\REST_Privacy\\Private_Posts_Controller' => __DIR__ . '/..' . '/prc/primitives/src/rest-privacy/Private_Posts_Controller.php',
+        'PRC\\Primitives\\REST_Privacy\\Private_Terms_Controller' => __DIR__ . '/..' . '/prc/primitives/src/rest-privacy/Private_Terms_Controller.php',
         'PRC\\Primitives\\Signed_Fetch\\Signed_Fetch' => __DIR__ . '/..' . '/prc/primitives/src/signed-fetch/Signed_Fetch.php',
         'Pdo\\Dblib' => __DIR__ . '/..' . '/symfony/polyfill-php84/Resources/stubs/Pdo/Dblib.php',
         'Pdo\\Firebird' => __DIR__ . '/..' . '/symfony/polyfill-php84/Resources/stubs/Pdo/Firebird.php',
