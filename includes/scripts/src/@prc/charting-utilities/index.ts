@@ -299,7 +299,10 @@ export {
 	type PieGroupPositioning,
 } from './compute/data';
 export { selectPlotRows, canonicalRowValue } from './compute/selectPlotRows';
-export { getGroupColorDomain } from './compute/groupColorDomain';
+export {
+	getGroupColorDomain,
+	getGroupLegendDomain,
+} from './compute/groupColorDomain';
 export { domainCrossesZero } from './compute/domainCrossesZero';
 export { enrichFacetRow, isFacetMetaKey } from './compute/enrichFacetRow';
 export {

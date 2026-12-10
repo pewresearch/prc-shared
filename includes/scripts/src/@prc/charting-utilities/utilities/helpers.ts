@@ -119,14 +119,10 @@ function checkContrast(hex1: string, hex2: string) {
 
 function labelFill(hex = '#000000'): string {
 	const rgb = hexToRgb(hex) as number[];
-	// set determine color contrast per W3 guidelines: https://www.w3.org/TR/AERT/#color-contrast
-	// Color brightness = ((Red value X 299) + (Green value X 587) + (Blue value X 114)) / 1000
-	// The range for color brightness difference is 125.
-	const brightness = Math.round(
-		(rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000
-	);
-	const fill = brightness > 125 ? 'black' : 'white';
-	return fill;
+	// Black wins when its WCAG 2 contrast beats white's: L > sqrt(0.0525) - 0.05.
+	return luminance(rgb[0], rgb[1], rgb[2]) > Math.sqrt(0.0525) - 0.05
+		? 'black'
+		: 'white';
 }
 
 /**

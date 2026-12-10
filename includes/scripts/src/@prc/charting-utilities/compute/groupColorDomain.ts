@@ -2,6 +2,7 @@ type GroupColorRow = Record<string, unknown>;
 
 export interface GetGroupColorDomainOptions {
 	groupOrder?: Array<string | number> | null;
+	/** @deprecated Ignored: legend order does not affect palette slot assignment. */
 	legendCategories?: string[] | null;
 }
 
@@ -28,15 +29,6 @@ function collectFirstSeenGroupValues(
 	return values;
 }
 
-function sameStringSet(left: string[], right: string[]): boolean {
-	if (left.length !== right.length) {
-		return false;
-	}
-	const sortedLeft = [...left].sort();
-	const sortedRight = [...right].sort();
-	return sortedLeft.every((value, index) => value === sortedRight[index]);
-}
-
 function applyGroupOrder(
 	values: string[],
 	groupOrder?: Array<string | number> | null
@@ -53,13 +45,13 @@ function applyGroupOrder(
 /**
  * Color-scale domain for point charts grouped by a column.
  *
- * Palette chips pair with these labels by index, so the domain must follow
- * editor order (group sorter, then legend) rather than alphabetical sort.
+ * Palette slots follow group order (explicit `groupOrder`, then first-seen
+ * order) so legend reordering only changes the legend and never shifts fills.
  *
  * @param data     Chart rows.
  * @param groupKey Column that holds group names.
- * @param options  Optional group sorter and legend order.
- * @return Group names in palette order.
+ * @param options  Optional group sorter order.
+ * @return Group names in palette slot order.
  */
 export function getGroupColorDomain(
 	data: GroupColorRow[] | null | undefined,
@@ -75,17 +67,41 @@ export function getGroupColorDomain(
 		return [];
 	}
 
-	const ordered = applyGroupOrder(firstSeen, options.groupOrder);
-	const legendCategories = Array.isArray(options.legendCategories)
-		? options.legendCategories.map(String).filter(Boolean)
+	return applyGroupOrder(firstSeen, options.groupOrder);
+}
+
+/**
+ * Legend display order for grouped point charts.
+ *
+ * Follows saved `legendCategories` when they match the group domain, while
+ * leaving palette slot assignment to `getGroupColorDomain`.
+ *
+ * @param groupDomain      Group names in palette slot order.
+ * @param legendCategories Saved legend category order.
+ * @return Group names in legend display order.
+ */
+export function getGroupLegendDomain(
+	groupDomain: string[],
+	legendCategories?: string[] | null
+): string[] {
+	const persisted = Array.isArray(legendCategories)
+		? legendCategories.map(String).filter(Boolean)
 		: [];
-
-	if (
-		legendCategories.length > 0 &&
-		sameStringSet(legendCategories, ordered)
-	) {
-		return legendCategories;
+	if (persisted.length === 0) {
+		return groupDomain;
 	}
-
-	return ordered;
+	const known = new Set(groupDomain);
+	const ordered: string[] = [];
+	const seen = new Set<string>();
+	for (const key of persisted) {
+		if (known.has(key) && !seen.has(key)) {
+			seen.add(key);
+			ordered.push(key);
+		}
+	}
+	if (ordered.length === 0) {
+		return groupDomain;
+	}
+	const rest = groupDomain.filter((key) => !seen.has(key));
+	return [...ordered, ...rest];
 }
