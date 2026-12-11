@@ -13,4 +13,4 @@ runtime modules 670 bytes 3 modules
 built modules 427 KiB [1m[33m[built][39m[22m
   [1m./index.js + 206 modules[39m[22m 405 KiB [1m[31m[not cacheable][39m[22m [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
   [1m../../../../../../../node_modules/d3-regression/dist/d3-regression.js[39m[22m 21.4 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
-webpack 5.106.2 compiled [1m[32msuccessfully[39m[22m in 9635 ms
+webpack 5.106.2 compiled [1m[32msuccessfully[39m[22m in 17160 ms

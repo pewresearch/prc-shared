@@ -20,7 +20,7 @@
 		"@prc/hooks": "*",
 		"@prc/icons": "*",
 		"@wordpress/admin-ui": "^1.12.0",
-		"@wordpress/dataviews": "18.1.0",
+		"@wordpress/dataviews": "22.1.0",
 		"can-use-dom": "^0.1.0",
 		"classnames": "^2.5.1",
 		"framer-motion": "^11.0.3",

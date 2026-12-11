@@ -3,7 +3,7 @@
         'name' => 'pewresearch/prc-shared',
         'pretty_version' => 'dev-trunk',
         'version' => 'dev-trunk',
-        'reference' => '7d455bf3067428a57d99eba7c5b86f14b2038d63',
+        'reference' => '649ca51edfb07a64f6db869cbec6677f4e2fce96',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -112,7 +112,7 @@
         'pewresearch/prc-shared' => array(
             'pretty_version' => 'dev-trunk',
             'version' => 'dev-trunk',
-            'reference' => '7d455bf3067428a57d99eba7c5b86f14b2038d63',
+            'reference' => '649ca51edfb07a64f6db869cbec6677f4e2fce96',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
