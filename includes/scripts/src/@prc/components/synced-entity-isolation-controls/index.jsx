@@ -6,6 +6,7 @@ import { InspectorControls, BlockControls } from '@wordpress/block-editor';
 import {
 	Button,
 	TextControl,
+	TextareaControl,
 	PanelBody,
 	PanelRow,
 	ToolbarGroup,
@@ -19,6 +20,8 @@ export default function SyncedEntityIsolationControls({
 	panelTitle,
 	entityTitle = '',
 	entityTitleLabel,
+	entityAltText = '',
+	entityAltTextLabel,
 	editLink: editLinkProp,
 	previewLink = '',
 	labels,
@@ -70,12 +73,21 @@ export default function SyncedEntityIsolationControls({
 					{extraInspectorContent}
 					<TextControl
 						__next40pxDefaultSize
-						__nextHasNoMarginBottom
+						__nextHasNoMarginBottom={!entityAltTextLabel}
 						label={entityTitleLabel}
 						value={entityTitle}
 						onChange={() => {}}
 						disabled
 					/>
+					{entityAltTextLabel && (
+						<TextareaControl
+							__nextHasNoMarginBottom
+							label={entityAltTextLabel}
+							value={entityAltText}
+							onChange={() => {}}
+							disabled
+						/>
+					)}
 					{showPreview && (
 						<PanelRow>
 							<Button

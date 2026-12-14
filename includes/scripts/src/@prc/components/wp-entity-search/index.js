@@ -1,7 +1,7 @@
 /**
  * WordPress Dependencies
  */
-import { useState, useMemo } from '@wordpress/element';
+import { useState, useMemo, useRef, useEffect } from '@wordpress/element';
 import {
 	SearchControl,
 	TabbableContainer,
@@ -44,6 +44,7 @@ const NOOP = () => {};
  * @param {string}                    param0.searchSize        Search control size: default or large.
  * @param {string}                    param0.taxonomy          Optional taxonomy to scope post results.
  * @param {number}                    param0.termId            Optional term ID used with taxonomy.
+ * @param {boolean}                   param0.focusOnMount      Focus the search input when enabled (on mount or when toggled true).
  * @param {import('react').ReactNode} param0.children          Optional children.
  * @return {import('react').ReactElement} Search control and results.
  */
@@ -69,10 +70,20 @@ export default function WPEntitySearch({
 	searchSize = 'default', // compact also available
 	taxonomy = '',
 	termId = 0,
+	focusOnMount = false,
 	children,
 }) {
 	// Setup our search value first thing.
 	const [searchInput, setSearchInput] = useState(searchValue);
+	const searchInputRef = useRef();
+	// Runs before the block editor's focus-first-element effect, which skips a
+	// block that already holds focus. Without this, a paste lands on the block
+	// instead of the input and raw transforms replace the block.
+	useEffect(() => {
+		if (focusOnMount) {
+			searchInputRef.current?.focus();
+		}
+	}, [focusOnMount]);
 	const searchControlSize = useMemo(() => {
 		// Inverting the syntax to make it more readable.
 		// For us you say searchControlSize="large" to get
@@ -99,6 +110,7 @@ export default function WPEntitySearch({
 			>
 				<VStack spacing="2">
 					<SearchControl
+						ref={searchInputRef}
 						value={searchInput}
 						onChange={(keyword) => setSearchInput(keyword)}
 						placeholder={placeholder}
