@@ -1,0 +1,14 @@
+{
+	"name": "@prc/training",
+	"devDependencies": {
+		"@wordpress/scripts": "^31.4.0"
+	},
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start"
+	},
+	"dependencies": {
+		"@wordpress/icons": "^10.24.0"
+	},
+	"version": "1.0.0"
+}

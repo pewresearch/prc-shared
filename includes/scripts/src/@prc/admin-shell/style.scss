@@ -1,0 +1,257 @@
+/**
+ * Adapted from WordPress for Designers, src/shell/style.scss
+ * (https://github.com/draganescu/wordpress-for-designers, commit b7b3df8).
+ * Copyright Andrei Draganescu. GPL-2.0-or-later.
+ */
+@use "sass:math";
+@use "@wordpress/base-styles/breakpoints" as wp-breakpoints;
+@use "panel";
+
+$prc-admin-shell-full-panels-from: wp-breakpoints.$break-huge;
+$prc-admin-shell-compact-header-below: wp-breakpoints.$break-wide;
+
+@function prc-admin-shell-fluid-panel-width($min, $max) {
+	@return clamp(
+		#{$min},
+		#{math.div($max, $prc-admin-shell-full-panels-from) * 100vw},
+		#{$max}
+	);
+}
+
+.prc-admin-shell {
+	display: grid;
+	grid-template:
+		"header header header" auto "left main right" minmax(0, 1fr)
+		/ var(--prc-admin-shell-left-width) minmax(0, 1fr) var(
+			--prc-admin-shell-right-width
+		);
+
+	--prc-admin-shell-left-width: #{prc-admin-shell-fluid-panel-width(
+			240px,
+			280px
+		)};
+	--prc-admin-shell-right-width: #{prc-admin-shell-fluid-panel-width(
+			300px,
+			360px
+		)};
+	height: 100%;
+	color: var(--wpds-color-foreground-content-neutral);
+	background: var(--wpds-color-background-surface-neutral);
+
+	&.has-no-left {
+		grid-template-columns: 0 minmax(0, 1fr) var(
+				--prc-admin-shell-right-width
+			);
+	}
+
+	&.has-no-right {
+		grid-template-columns:
+			var(--prc-admin-shell-left-width) minmax(0, 1fr)
+			0;
+	}
+
+	&.has-no-left.has-no-right {
+		grid-template-columns: 0 minmax(0, 1fr) 0;
+	}
+}
+
+.prc-admin-shell-header {
+	grid-area: header;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	column-gap: var(--wpds-dimension-gap-lg);
+	border-bottom: var(--wpds-border-width-xs) solid
+		var(--wpds-color-stroke-surface-neutral);
+}
+
+.prc-admin-shell-header a.prc-admin-shell-header__back {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 60px;
+	height: 60px;
+	color: var(--wpds-color-foreground-interactive-neutral-strong);
+	background: var(--wpds-color-background-interactive-neutral-strong);
+
+	svg {
+		fill: currentcolor;
+	}
+}
+
+.prc-admin-shell-header-control svg {
+	fill: currentcolor;
+}
+
+.prc-admin-shell-header__start {
+	display: flex;
+	align-items: center;
+	column-gap: var(--wpds-dimension-gap-md);
+	min-width: 0;
+}
+
+.prc-admin-shell-header__tools {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	column-gap: var(--wpds-dimension-gap-sm);
+	min-width: 0;
+}
+
+.prc-admin-shell-header__center {
+	display: flex;
+	justify-content: center;
+	min-width: 0;
+}
+
+.prc-admin-shell-document {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	column-gap: var(--wpds-dimension-gap-sm);
+	width: 300px;
+	min-height: var(--wpds-dimension-size-lg);
+	padding: 0 var(--wpds-dimension-padding-sm);
+	background: var(--wpds-color-background-surface-neutral-weak);
+	border-radius: var(--wpds-border-radius-md);
+
+	> :not(.prc-admin-shell-document__name) {
+		flex: none;
+	}
+}
+
+.prc-admin-shell-document__name {
+	flex: 1;
+	margin: 0;
+	font: inherit;
+	overflow: hidden;
+	text-align: center;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	// The title's Text resets white-space, so it would wrap instead of truncate.
+	> * {
+		white-space: inherit;
+	}
+}
+
+.prc-admin-shell-header__end {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	column-gap: var(--wpds-dimension-gap-md);
+	padding-inline-end: var(--wpds-dimension-padding-lg);
+}
+
+.prc-admin-shell-body {
+	display: contents;
+}
+
+.prc-admin-shell-left {
+	grid-area: left;
+	overflow: auto;
+	border-inline-end: var(--wpds-border-width-xs) solid
+		var(--wpds-color-stroke-surface-neutral);
+}
+
+.prc-admin-shell-right {
+	grid-area: right;
+	overflow: auto;
+	border-inline-start: var(--wpds-border-width-xs) solid
+		var(--wpds-color-stroke-surface-neutral);
+}
+
+.prc-admin-shell-main {
+	grid-area: main;
+	position: relative;
+	min-width: 0;
+	// WebKit does not treat the stretched row as a definite height, so a
+	// child at `height: 100%` would grow past the cell and get clipped.
+	height: 100%;
+	overflow: hidden;
+}
+
+.prc-admin-shell-drawer {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.prc-admin-shell-drawer__header {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	column-gap: var(--wpds-dimension-gap-sm);
+	padding: var(--wpds-dimension-padding-sm) var(--wpds-dimension-padding-lg);
+	border-bottom: var(--wpds-border-width-xs) solid
+		var(--wpds-color-stroke-surface-neutral);
+}
+
+.prc-admin-shell-drawer__title {
+	margin: 0;
+	font-size: var(--wpds-font-size-lg);
+	font-weight: var(--wpds-font-weight-medium, 500);
+}
+
+.prc-admin-shell-drawer__body {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+}
+
+// Controls in the header keep their words on one line. A control that does
+// not fit shrinks its label, not its shape.
+.prc-admin-shell-header__start,
+.prc-admin-shell-header__end {
+	button,
+	a {
+		white-space: nowrap;
+	}
+}
+
+.prc-admin-shell-header__tools > * {
+	flex: none;
+}
+
+// Below the width where the centered title pill and both control groups fit,
+// the title takes the space that is left.
+@media (max-width: #{$prc-admin-shell-compact-header-below - 1px}) {
+	.prc-admin-shell-header {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		column-gap: var(--wpds-dimension-gap-sm);
+	}
+
+	.prc-admin-shell-document {
+		width: auto;
+		min-width: 0;
+	}
+
+	.prc-admin-shell-header__end {
+		padding-inline-end: var(--wpds-dimension-padding-sm);
+	}
+}
+
+@media (max-width: #{wp-breakpoints.$break-small - 1px}) {
+	.prc-admin-shell-header a.prc-admin-shell-header__back {
+		width: 44px;
+		height: 44px;
+	}
+}
+
+// Fingers need 44px. Mouse targets keep the compact size.
+@media (pointer: coarse) {
+	.prc-admin-shell-header.prc-admin-shell-header
+		:is(button, a.prc-admin-shell-header__back),
+	.prc-admin-shell-header
+		.components-button.is-compact.has-icon:not(.has-text),
+	.prc-admin-shell-drawer__header button {
+		min-width: 44px;
+		min-height: 44px;
+	}
+
+	.prc-admin-shell-rows .prc-admin-shell-row:is(button) {
+		min-height: 44px;
+	}
+}

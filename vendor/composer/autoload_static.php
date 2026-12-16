@@ -27,6 +27,7 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
         '0f0dc8a1ac88695cbd045c86e3ea5a55' => __DIR__ . '/..' . '/prc/primitives/src/post-publish-pipeline/functions.php',
         '48657401447250a7960336b49491a434' => __DIR__ . '/..' . '/prc/primitives/src/signed-fetch/functions.php',
         '0374921a0a069ed4202bb03080b2fe97' => __DIR__ . '/..' . '/prc/primitives/src/concurrency/functions.php',
+        '9146a3ab66ee71e99a00b97df078ff1d' => __DIR__ . '/..' . '/prc/primitives/src/training/functions.php',
     );
 
     public static $prefixLengthsPsr4 = array (
@@ -53,6 +54,7 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
             'Psr\\SimpleCache\\' => 16,
             'Psr\\Container\\' => 14,
             'Psr\\Clock\\' => 10,
+            'PRC\\Primitives\\Training\\' => 24,
             'PRC\\Primitives\\Signed_Fetch\\' => 28,
             'PRC\\Primitives\\REST_Privacy\\' => 28,
             'PRC\\Primitives\\Post_Publish_Pipeline\\' => 37,
@@ -131,6 +133,10 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
         'Psr\\Clock\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/clock/src',
+        ),
+        'PRC\\Primitives\\Training\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/prc/primitives/src/training',
         ),
         'PRC\\Primitives\\Signed_Fetch\\' =>
         array (
@@ -681,6 +687,9 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
         'PRC\\Primitives\\REST_Privacy\\Private_Posts_Controller' => __DIR__ . '/..' . '/prc/primitives/src/rest-privacy/Private_Posts_Controller.php',
         'PRC\\Primitives\\REST_Privacy\\Private_Terms_Controller' => __DIR__ . '/..' . '/prc/primitives/src/rest-privacy/Private_Terms_Controller.php',
         'PRC\\Primitives\\Signed_Fetch\\Signed_Fetch' => __DIR__ . '/..' . '/prc/primitives/src/signed-fetch/Signed_Fetch.php',
+        'PRC\\Primitives\\Training\\Media' => __DIR__ . '/..' . '/prc/primitives/src/training/Media.php',
+        'PRC\\Primitives\\Training\\Screen' => __DIR__ . '/..' . '/prc/primitives/src/training/Screen.php',
+        'PRC\\Primitives\\Training\\Session' => __DIR__ . '/..' . '/prc/primitives/src/training/Session.php',
         'Pdo\\Dblib' => __DIR__ . '/..' . '/symfony/polyfill-php84/Resources/stubs/Pdo/Dblib.php',
         'Pdo\\Firebird' => __DIR__ . '/..' . '/symfony/polyfill-php84/Resources/stubs/Pdo/Firebird.php',
         'Pdo\\Mysql' => __DIR__ . '/..' . '/symfony/polyfill-php84/Resources/stubs/Pdo/Mysql.php',

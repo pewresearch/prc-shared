@@ -1,0 +1,288 @@
+// wp.components popovers sit at 1000000. Training sits above them, so a step
+// can point at a control inside a dropdown.
+$z-spotlight: 1000003;
+$z-popover: 1000004;
+$z-video: 1000005;
+
+$font:
+	-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu,
+	Cantarell, "Helvetica Neue", sans-serif;
+
+.prc-training-spotlight {
+	position: fixed;
+	inset: 0;
+	z-index: $z-spotlight;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	pointer-events: none;
+
+	&__dim {
+		fill: rgba(0, 0, 0, 0.55);
+		pointer-events: auto;
+	}
+
+	&__block {
+		fill: transparent;
+		pointer-events: auto;
+	}
+
+	&.is-pass-through &__dim {
+		pointer-events: none;
+	}
+}
+
+.prc-training-popover {
+	font-family: $font;
+
+	&.components-popover {
+		z-index: $z-popover;
+	}
+
+	&.is-centered {
+		position: fixed;
+		inset: 50% auto auto 50%;
+		z-index: $z-popover;
+		border-radius: 4px;
+		background: #fff;
+		box-shadow:
+			0 0 0 1px rgba(0, 0, 0, 0.1),
+			0 8px 24px rgba(0, 0, 0, 0.25);
+		transform: translate(-50%, -50%);
+	}
+
+	&__card {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		box-sizing: border-box;
+		width: min(340px, calc(100vw - 32px));
+		padding: 16px;
+		color: #1e1e1e;
+	}
+
+	&.is-centered &__card {
+		width: min(420px, calc(100vw - 32px));
+		padding: 20px;
+	}
+
+	&__header {
+		display: flex;
+		gap: 12px;
+		align-items: flex-start;
+		justify-content: space-between;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	&__skip.components-button {
+		flex: none;
+		font-size: 13px;
+		line-height: 1.6;
+		text-decoration: none;
+		color: #757575;
+
+		&:hover,
+		&:focus {
+			color: var(--wp-admin-theme-color, #3858e9);
+		}
+	}
+
+	&__body {
+		font-size: 13px;
+		line-height: 1.5;
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&__description {
+		margin: 0;
+		white-space: pre-line;
+	}
+
+	&__footer {
+		display: flex;
+		gap: 12px;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 4px;
+	}
+
+	&__progress {
+		font-size: 12px;
+		color: #757575;
+		white-space: nowrap;
+	}
+
+	&__actions {
+		display: flex;
+		gap: 6px;
+		margin-inline-start: auto;
+	}
+}
+
+.prc-training-paused-pill {
+	position: fixed;
+	inset: auto 24px 24px auto;
+	z-index: $z-popover;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	max-width: calc(100vw - 48px);
+	padding: 8px 8px 8px 16px;
+	border-radius: 999px;
+	background: #1e1e1e;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+	font-family: $font;
+	font-size: 13px;
+	color: #fff;
+
+	&--bottom-center {
+		right: auto;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+
+	&--bottom-start {
+		right: auto;
+		left: 24px;
+	}
+
+	&__label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.components-button {
+		flex: none;
+		border-radius: 999px;
+	}
+
+	&__dismiss.components-button {
+		color: #fff;
+
+		&:hover,
+		&:focus {
+			color: #fff;
+			background: rgba(255, 255, 255, 0.16);
+		}
+	}
+}
+
+.prc-training-help-tip__popover .components-popover__content {
+	width: min(320px, calc(100vw - 24px));
+	padding: 12px;
+}
+
+.prc-training-help-tip__content {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+
+	&:focus {
+		outline: none;
+	}
+}
+
+.prc-training-help-tip__title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.prc-training-help-tip__description {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	white-space: pre-line;
+}
+
+.prc-training-media-poster {
+	position: relative;
+	display: block;
+	width: 100%;
+	margin: 4px 0 0;
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 4px;
+	background: #f0f0f0;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+		outline-offset: 2px;
+	}
+
+	&__image {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	&__play {
+		position: absolute;
+		inset: 50% auto auto 50%;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: rgba(0, 0, 0, 0.6);
+		transform: translate(-50%, -50%);
+		transition: background 0.15s ease;
+
+		&::after {
+			position: absolute;
+			inset: 50% auto auto 54%;
+			border-block: 9px solid transparent;
+			border-inline-start: 14px solid #fff;
+			content: "";
+			transform: translate(-50%, -50%);
+		}
+	}
+
+	&:hover &__play,
+	&:focus-visible &__play {
+		background: var(--wp-admin-theme-color, #3858e9);
+	}
+}
+
+.prc-training-video-modal__overlay {
+	z-index: $z-video;
+}
+
+// The video shrinks to the modal's height cap instead of scrolling its controls away.
+.prc-training-video-modal .components-modal__content {
+	display: flex;
+	flex-direction: column;
+}
+
+.prc-training-video-modal .components-modal__children-container {
+	display: flex;
+	flex: 0 1 auto;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.prc-training-video-modal__video {
+	display: block;
+	flex: 0 1 auto;
+	width: 100%;
+	min-height: 0;
+	object-fit: contain;
+	background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.prc-training-media-poster__play {
+		transition: none;
+	}
+}

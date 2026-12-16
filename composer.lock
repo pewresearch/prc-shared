@@ -732,11 +732,11 @@
         },
         {
             "name": "prc/primitives",
-            "version": "2.4.0",
+            "version": "2.5.0",
             "dist": {
                 "type": "path",
                 "url": "primitives",
-                "reference": "11d6519b828a6d9e387c6a289839dfd61186ad1b"
+                "reference": "6419c15e2f6708734bc459c08d1d0f925c8e4f64"
             },
             "require": {
                 "dougsisk/laravel-country-state": "^5.0",
@@ -752,7 +752,8 @@
                     "PRC\\Primitives\\Post_Publish_Pipeline\\": "src/post-publish-pipeline/",
                     "PRC\\Primitives\\Signed_Fetch\\": "src/signed-fetch/",
                     "PRC\\Primitives\\Concurrency\\": "src/concurrency/",
-                    "PRC\\Primitives\\REST_Privacy\\": "src/rest-privacy/"
+                    "PRC\\Primitives\\REST_Privacy\\": "src/rest-privacy/",
+                    "PRC\\Primitives\\Training\\": "src/training/"
                 },
                 "files": [
                     "src/block-utils/functions.php",
@@ -762,13 +763,14 @@
                     "src/feature-flags/functions.php",
                     "src/post-publish-pipeline/functions.php",
                     "src/signed-fetch/functions.php",
-                    "src/concurrency/functions.php"
+                    "src/concurrency/functions.php",
+                    "src/training/functions.php"
                 ]
             },
             "license": [
                 "GPL-2.0-or-later"
             ],
-            "description": "Shared PHP primitives for the PRC Platform: block utilities, HTML processors, delayed Action Scheduler jobs, URL to post ID resolution, term data store relationships, feature flags, and post publish pipeline lifecycle hooks.",
+            "description": "Shared PHP primitives for the PRC Platform: block utilities, HTML processors, delayed Action Scheduler jobs, URL to post ID resolution, term data store relationships, feature flags, post publish pipeline lifecycle hooks, and in-app training sessions.",
             "transport-options": {
                 "symlink": false,
                 "relative": true

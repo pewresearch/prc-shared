@@ -18,6 +18,7 @@ return array(
     'Psr\\SimpleCache\\' => array($vendorDir . '/psr/simple-cache/src'),
     'Psr\\Container\\' => array($vendorDir . '/psr/container/src'),
     'Psr\\Clock\\' => array($vendorDir . '/psr/clock/src'),
+    'PRC\\Primitives\\Training\\' => array($vendorDir . '/prc/primitives/src/training'),
     'PRC\\Primitives\\Signed_Fetch\\' => array($vendorDir . '/prc/primitives/src/signed-fetch'),
     'PRC\\Primitives\\REST_Privacy\\' => array($vendorDir . '/prc/primitives/src/rest-privacy'),
     'PRC\\Primitives\\Post_Publish_Pipeline\\' => array($vendorDir . '/prc/primitives/src/post-publish-pipeline'),

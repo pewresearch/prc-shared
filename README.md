@@ -54,7 +54,7 @@ npm run build-storybook
 
 ### How it differs from production builds
 
-Production webpack builds externalize every `@prc/*` import to `window.*` globals via `dependency-extraction.js`. Storybook inverts that: `.storybook/main.ts` aliases `@prc/components`, `@prc/controls`, `@prc/hooks`, `@prc/icons`, `@prc/functions`, `@prc/charting-utilities`, and `@prc/charting-library` to their source trees so components render with real imports.
+Production webpack builds externalize every `@prc/*` import to `window.*` globals via `dependency-extraction.js`. Storybook inverts that: `.storybook/main.ts` aliases `@prc/components`, `@prc/controls`, `@prc/hooks`, `@prc/icons`, `@prc/functions`, `@prc/training`, `@prc/charting-utilities`, and `@prc/charting-library` to their source trees so components render with real imports.
 
 Charting-library stories additionally alias `useChartStore` to its editor stub (`useChartStore.editor.ts`) so Interactivity API state is not pulled into the browser bundle.
 

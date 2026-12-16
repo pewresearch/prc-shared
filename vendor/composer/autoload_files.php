@@ -26,4 +26,5 @@ return array(
     '0f0dc8a1ac88695cbd045c86e3ea5a55' => $vendorDir . '/prc/primitives/src/post-publish-pipeline/functions.php',
     '48657401447250a7960336b49491a434' => $vendorDir . '/prc/primitives/src/signed-fetch/functions.php',
     '0374921a0a069ed4202bb03080b2fe97' => $vendorDir . '/prc/primitives/src/concurrency/functions.php',
+    '9146a3ab66ee71e99a00b97df078ff1d' => $vendorDir . '/prc/primitives/src/training/functions.php',
 );

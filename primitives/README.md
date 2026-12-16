@@ -25,6 +25,7 @@ Every public symbol lives under `PRC\Primitives\<Module>`.
 | `src/post-publish-pipeline/` | `PRC\Primitives\Post_Publish_Pipeline` | `boot`, the `prc_platform_on_*` and `prc_platform_async_on_*` lifecycle hooks, `enqueue_async_event`, the pipeline REST fields, and `Post_Resolution\Post_URL_Resolver`                              |
 | `src/concurrency/`           | `PRC\Primitives\Concurrency`           | `Lease`, a per-key options-table lease with a heartbeat; `Claim_Store`, `Options_Claim_Store`, and `Table_Claim_Store`, first-writer-wins claims; `run_once`; `Meta_State`, post meta state machines |
 | `src/rest-privacy/`          | `PRC\Primitives\REST_Privacy`          | `Private_Posts_Controller` and `Private_Terms_Controller`, REST controllers that keep a non-public post type or taxonomy out of the public REST API                                                  |
+| `src/training/`              | `PRC\Primitives\Training`              | `Screen`, `Media`, `Session`, and `attach_session`: the PHP side of an in-app training session that the `@prc/training` script runs                                                                  |
 
 Callers keep their own post meta and hook callbacks. `DelayedAction` only talks to the scheduler.
 
@@ -441,6 +442,68 @@ Rules for callers:
 Production is MySQL 8.4.8 at `REPEATABLE-READ`, global and session. It was read on 2026-11-09 with a read-only `wp db query`. VIP docs name no isolation level, so `Meta_State` depends on this one. Under `READ COMMITTED` the `init()` guard fails. In a test with 20 racers per post at that level, 149 of 150 posts ended with two to 20 rows. Check the level again after any VIP database change.
 
 `Meta_State` uses the current blog's `postmeta` table.
+
+### Training sessions
+
+`PRC\Primitives\Training` is the PHP side of in-app training. The JavaScript side is the `@prc/training` package (script handle `prc-training`). A plugin writes its steps and copy in its own script. PHP gives that script a session: the module id, the saved progress, and the URLs that save progress.
+
+```php
+use PRC\Primitives\Training\Screen;
+use function PRC\Primitives\Training\attach_session;
+
+$screens = array(
+	array(
+		'kind'     => 'postTypeEditor',
+		'postType' => 'chart',
+	),
+);
+
+if ( Screen::any_match( $screens, Screen::current() ) ) {
+	wp_enqueue_script( 'prc-chart-builder-training' );
+	attach_session(
+		'prc-chart-builder-training',
+		array(
+			'module_id'    => 'chart-builder-basics',
+			'title'        => __( 'Build your first chart', 'prc-chart-builder' ),
+			'active'       => true,
+			'progress'     => array(
+				'status' => 'in_progress',
+				'step'   => 2,
+			),
+			'progress_url' => rest_url( 'my-plugin/v1/training/progress' ),
+			'complete_url' => rest_url( 'my-plugin/v1/training/complete' ),
+			'media'        => array(
+				'data-table' => array(
+					'poster' => 'chart-builder-help-data-table-poster',
+					'video'  => 'chart-builder-help-data-table',
+				),
+			),
+		)
+	);
+}
+```
+
+`attach_session()` prints `window.prcTrainingSessions[ moduleId ]` before the script and enqueues the `prc-training` styles. It returns `false` when the script is not registered or the module id is empty. The script must list `prc-training` as a dependency. `@wordpress/scripts` adds it when the script imports `@prc/training`.
+
+| Argument       | Type   | Meaning                                                                                                    |
+| -------------- | ------ | ---------------------------------------------------------------------------------------------------------- |
+| `module_id`    | string | Required. Lowercase letters, numbers, `-`, `_`, and `/`                                                    |
+| `title`        | string | Shown in the paused pill and the restart command                                                           |
+| `version`      | int    | Module content version. Default `1`                                                                        |
+| `auto_start`   | bool   | The session starts on the first visit, with no `active` flag. Default `false`                              |
+| `active`       | bool   | The user is in a training run on this page, for example in a sandbox post. Default `false`                 |
+| `resume_only`  | bool   | Do not start again after the user dismissed the module. Default `false`                                    |
+| `progress`     | array  | `status` (`not_started`, `in_progress`, `complete`, `dismissed`) and `step`                                |
+| `progress_url` | string | The script sends `POST { moduleId, status, step }` here. `restart: true` is set when the user starts again |
+| `complete_url` | string | The script sends `POST { moduleId }` here after the last step                                              |
+| `media`        | array  | Key to `{ poster, video, alt?, captions? }`. Each value is an attachment slug on the primary site          |
+| `data`         | array  | Extra data for the script, read as `module.data`                                                           |
+
+The script sends the `wp_rest` nonce in `X-WP-Nonce`. A session with no URLs runs but saves nothing.
+
+`Screen::current()` returns a ScreenMatch: `postTypeEditor` with `postType`, `pageSlug` with `pageSlug`, `dashboard`, or `admin`. `Screen::matches()` and `Screen::any_match()` compare ScreenMatch values. The `anyAdmin` kind matches every screen. `Screen::sanitize_list()` drops entries that are not valid.
+
+`Media::resolve_map()` turns attachment slugs into URLs. It reads the primary site, so one upload serves the network. It leaves out an entry when the poster or the video is missing, and writes the reason to the error log. Lookups are cached for one hour and dropped when an attachment changes. `boot()` also lets primary-site authors upload `.vtt` caption files.
 
 ## Tests
 

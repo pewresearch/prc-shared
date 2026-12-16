@@ -11,12 +11,14 @@
 		"@wordpress/scripts": "^31.4.0"
 	},
 	"dependencies": {
+		"@prc/admin-shell": "*",
 		"@prc/charting-utilities": "*",
 		"@prc/components": "*",
 		"@prc/controls": "*",
 		"@prc/functions": "*",
 		"@prc/hooks": "*",
 		"@prc/icons": "*",
+		"@prc/training": "*",
 		"@prc/vendor-classnames": "*",
 		"@prc/vendor-comma-separated-values": "*",
 		"@prc/vendor-d3-array": "*",

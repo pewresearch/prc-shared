@@ -1,0 +1,118 @@
+/**
+ * Adapted from WordPress for Designers, src/shell/_primitives.scss
+ * (https://github.com/draganescu/wordpress-for-designers, commit b7b3df8).
+ * Copyright Andrei Draganescu. GPL-2.0-or-later.
+ */
+.prc-admin-shell-panel-header {
+	padding: var(--wpds-dimension-padding-lg);
+
+	h2 {
+		margin: 0;
+	}
+
+	// A long title wraps; a badge or button beside it keeps its size.
+	> :not(h2) {
+		flex: none;
+	}
+}
+
+.prc-admin-shell-group-heading {
+	padding: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-lg)
+		var(--wpds-dimension-padding-sm);
+
+	h3 {
+		margin: 0;
+		color: var(--wpds-color-foreground-content-neutral-weak);
+		text-transform: uppercase;
+	}
+}
+
+.prc-admin-shell-group-heading__suffix,
+.prc-admin-shell-row__second-line,
+.prc-admin-shell-row__suffix {
+	color: var(--wpds-color-foreground-content-neutral-weak);
+}
+
+.prc-admin-shell-rows {
+	margin: 0;
+}
+
+.prc-admin-shell-row-item {
+	display: flex;
+	align-items: center;
+
+	> .prc-admin-shell-row:is(button) {
+		flex: 1;
+		min-width: 0;
+	}
+}
+
+.prc-admin-shell-row-item__action {
+	flex: none;
+	padding-inline-end: var(--wpds-dimension-padding-sm);
+}
+
+.prc-admin-shell-rows .prc-admin-shell-row {
+	padding: var(--wpds-dimension-padding-sm) var(--wpds-dimension-padding-lg);
+
+	// A clickable row is a native button. Reset the button chrome.
+	&:is(button) {
+		appearance: none;
+		width: 100%;
+		margin: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		cursor: pointer;
+
+		&:hover:not(.is-selected) {
+			background: var(--wpds-color-background-surface-neutral-weak);
+		}
+
+		&:focus-visible {
+			outline: var(--wpds-border-width-focus, 2px) solid
+				var(--wpds-color-stroke-focus-brand);
+			outline-offset: calc(-1 * var(--wpds-border-width-focus, 2px));
+		}
+	}
+
+	&[draggable="true"] {
+		cursor: grab;
+	}
+
+	&.is-selected,
+	&:is(button).is-selected {
+		background: var(--wpds-color-background-surface-brand);
+
+		.prc-admin-shell-row__name,
+		.prc-admin-shell-row__suffix,
+		.prc-admin-shell-row__icon {
+			color: var(--wpds-color-foreground-interactive-brand);
+		}
+	}
+}
+
+.prc-admin-shell-row__icon {
+	display: flex;
+	flex: none;
+}
+
+.prc-admin-shell-row__text {
+	flex: 1;
+	min-width: 0;
+}
+
+.prc-admin-shell-row__name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.prc-admin-shell-panel-footer {
+	padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-lg);
+	border-top: 1px solid var(--wpds-color-stroke-surface-neutral-weak);
+	color: var(--wpds-color-foreground-content-neutral-weak);
+	font-size: var(--wpds-font-size-sm);
+}

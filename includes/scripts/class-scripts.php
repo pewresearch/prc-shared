@@ -19,6 +19,15 @@ class Scripts {
 	public static $rest_endpoints = array();
 
 	/**
+	 * Style dependencies of first-party handles. Handles not listed have none.
+	 *
+	 * @var array<string, string[]>
+	 */
+	const FIRST_PARTY_STYLE_DEPS = array(
+		'prc-admin-shell' => array( 'wp-components', 'wp-theme' ),
+	);
+
+	/**
 	 * Constructor.
 	 *
 	 * @param mixed $loader Loader.
@@ -132,7 +141,7 @@ class Scripts {
 				wp_register_style(
 					$script_slug,
 					plugin_dir_url( __FILE__ ) . 'build/@prc/' . $script_name . '/style-index.css',
-					array(),
+					self::FIRST_PARTY_STYLE_DEPS[ $script_slug ] ?? array(),
 					$asset_file['version']
 				);
 			}

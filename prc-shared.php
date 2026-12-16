@@ -59,6 +59,10 @@ if ( function_exists( '\PRC\Primitives\Concurrency\boot' ) ) {
 	\PRC\Primitives\Concurrency\boot();
 }
 
+if ( function_exists( '\PRC\Primitives\Training\boot' ) ) {
+	\PRC\Primitives\Training\boot();
+}
+
 /**
  * Helper utilities
  */

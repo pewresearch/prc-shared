@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('react', 'react-dom', 'react-jsx-runtime', 'wp-a11y', 'wp-compose', 'wp-data', 'wp-element', 'wp-i18n', 'wp-preferences', 'wp-primitives', 'wp-private-apis', 'wp-theme'), 'version' => '81c7f22e8773e3975d85');
