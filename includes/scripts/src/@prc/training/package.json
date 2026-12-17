@@ -10,5 +10,5 @@
 	"dependencies": {
 		"@wordpress/icons": "^10.24.0"
 	},
-	"version": "1.0.0"
+	"version": "1.0.1"
 }

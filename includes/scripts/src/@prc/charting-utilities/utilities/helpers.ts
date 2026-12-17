@@ -131,7 +131,12 @@ function labelFill(hex = '#000000'): string {
  * @param value - CSS color value to parse.
  * @return Light and dark components, or null if not a light-dark() value.
  */
-function parseLightDark(value: string): { light: string; dark: string } | null {
+function parseLightDark(
+	value: string | null | undefined
+): { light: string; dark: string } | null {
+	if (typeof value !== 'string') {
+		return null;
+	}
 	const match = value.match(/^light-dark\(\s*([^,]+?)\s*,\s*([^)]+?)\s*\)$/);
 	if (match) {
 		return { light: match[1], dark: match[2] };
@@ -148,7 +153,12 @@ function parseLightDark(value: string): { light: string; dark: string } | null {
  * @param barColor - The bar's fill color, possibly a light-dark() value.
  * @return A color string suitable for label text on the bar.
  */
-function contrastLabelFillForLightDark(barColor: string): string {
+function contrastLabelFillForLightDark(
+	barColor: string | null | undefined
+): string {
+	if (typeof barColor !== 'string' || !barColor) {
+		return labelFill();
+	}
 	const parsed = parseLightDark(barColor);
 	if (parsed) {
 		const lightLabel = labelFill(parsed.light);

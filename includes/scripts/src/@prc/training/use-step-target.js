@@ -6,8 +6,9 @@ import { useEffect, useMemo, useState } from '@wordpress/element';
 /**
  * Internal Dependencies
  */
+import { findAnchor, subscribeAnchors } from './anchors';
 import { sameBox, targetBox } from './canvas-target';
-import { queryAdminOrCanvas } from './editor-canvas';
+import { canvasDocuments, findTarget } from './editor-canvas';
 
 const DEFAULT_WAIT_MS = 8000;
 const POLL_MS = 100;
@@ -18,19 +19,35 @@ export const TARGET = {
 	MISSING: 'missing',
 };
 
+function warnMissing(stepId, anchor, selector, waitMs) {
+	if (process.env.NODE_ENV === 'production') {
+		return;
+	}
+	// eslint-disable-next-line no-console
+	console.warn(
+		`[prc-training] Step "${stepId}" has no target after ${waitMs} ms (anchor: ${
+			anchor ?? 'none'
+		}, selector: ${selector ?? 'none'}). The tour skips it.`
+	);
+}
+
 /**
  * The element a step points at, in wp-admin or in the editor canvas iframe.
  *
- * `status` is `waiting` until the selector matches, then `found`. After
- * `waitMs` without a match it is `missing`. A step with no selector is `found`
- * with a null element. When the element leaves the page, the wait starts again.
+ * The step's `anchor` (a training anchor id) resolves first. Its `selector`
+ * is the fallback. `status` is `waiting` until one of them matches, then
+ * `found`. After `waitMs` without a match it is `missing`, with a development
+ * warning. A step with neither is `found` with a null element. When the
+ * element leaves the page, the wait starts again.
  *
  * @param {Object|null} step      Step, or null for no step.
  * @param {*}           [stepKey] Changes when the step changes. Restarts the wait.
  * @return {{element: Element|null, status: string}} Target.
  */
 export function useStepTarget(step, stepKey) {
+	const anchor = step?.anchor || null;
 	const selector = step?.selector || null;
+	const stepId = step?.id;
 	const waitMs = step?.waitMs ?? DEFAULT_WAIT_MS;
 	const hasStep = Boolean(step);
 	const [target, setTarget] = useState({
@@ -43,13 +60,14 @@ export function useStepTarget(step, stepKey) {
 		if (!hasStep) {
 			return undefined;
 		}
-		if (!selector) {
+		if (!anchor && !selector) {
 			setTarget({ element: null, status: TARGET.FOUND, key: stepKey });
 			return undefined;
 		}
 
 		let waitingSince = Date.now();
 		let current = null;
+		let matchedAnchor = false;
 		let status = TARGET.WAITING;
 
 		const publish = (element, next) => {
@@ -63,15 +81,31 @@ export function useStepTarget(step, stepKey) {
 
 		const tick = () => {
 			if (current?.isConnected) {
+				if (!anchor || matchedAnchor) {
+					return;
+				}
+				const anchored = findAnchor(
+					[document, ...canvasDocuments()],
+					anchor
+				);
+				if (anchored) {
+					matchedAnchor = true;
+					publish(anchored, TARGET.FOUND);
+				}
 				return;
 			}
-			const found = queryAdminOrCanvas(selector);
+			const docs = [document, ...canvasDocuments()];
+			const anchored = anchor ? findAnchor(docs, anchor) : null;
+			const found =
+				anchored ?? (selector ? findTarget(docs, selector) : null);
 			if (found) {
+				matchedAnchor = Boolean(anchored);
 				publish(found, TARGET.FOUND);
 				return;
 			}
 			if (current) {
 				waitingSince = Date.now();
+				matchedAnchor = false;
 				publish(null, TARGET.WAITING);
 				return;
 			}
@@ -80,14 +114,19 @@ export function useStepTarget(step, stepKey) {
 				Date.now() - waitingSince >= waitMs
 			) {
 				publish(null, TARGET.MISSING);
+				warnMissing(stepId, anchor, selector, waitMs);
 			}
 		};
 
 		setTarget({ element: null, status: TARGET.WAITING, key: stepKey });
 		tick();
 		const timer = window.setInterval(tick, POLL_MS);
-		return () => window.clearInterval(timer);
-	}, [hasStep, stepKey, selector, waitMs]);
+		const unsubscribe = anchor ? subscribeAnchors(tick) : null;
+		return () => {
+			window.clearInterval(timer);
+			unsubscribe?.();
+		};
+	}, [hasStep, stepKey, stepId, anchor, selector, waitMs]);
 
 	// A state update from the last step can still be in place for one render.
 	if (!hasStep || target.key !== stepKey) {
@@ -137,7 +176,7 @@ export function useTargetBox(element) {
  * @param {Element|null} element Element, or null.
  * @return {Object|null} Virtual anchor, or null.
  */
-export function useTargetAnchor(element) {
+export function usePopoverAnchor(element) {
 	return useMemo(() => {
 		if (!element) {
 			return null;

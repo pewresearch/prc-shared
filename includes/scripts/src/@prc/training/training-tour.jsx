@@ -18,8 +18,8 @@ import { Spotlight } from './spotlight';
 import { TrainingPopover } from './training-popover';
 import {
 	TARGET,
+	usePopoverAnchor,
 	useStepTarget,
-	useTargetAnchor,
 	useTargetBox,
 } from './use-step-target';
 import { useTrainingSession } from './use-training-session';
@@ -122,13 +122,15 @@ function useActiveClass(active) {
 /**
  * Run a training module's steps as a spotlight tour.
  *
- * The runner waits for each step's `selector`, skips a step whose target does
+ * The runner waits for each step's target, skips a step whose target does
  * not show within `waitMs`, saves progress on every step change, and resumes
  * on the stored step after a reload. Steps for another screen (`screens`) wait
  * for that screen.
  *
- * Step fields: `title`, `description`, `selector` (null for a centered card),
- * `waitMs`, `advanceOnClick`, `clickOnNext`, `clickOnBack`, `advanceWhenGone`,
+ * Step fields: `title`, `description`, `anchor` (a `TrainingAnchor` id),
+ * `selector` (fallback when the anchor does not resolve; leave both out for a
+ * centered card), `waitMs`, `advanceOnClick`, `clickOnNext`, `clickOnBack`
+ * (a selector or `{ anchor, selector }`), `advanceWhenGone`,
  * `disableActiveInteraction`, `side`, `screens`, `media`.
  *
  * Pass the same `steps` array on every render.
@@ -167,7 +169,7 @@ export function TrainingTour({
 	const target = useStepTarget(step, stepIndex);
 	const element = target.element;
 	const box = useTargetBox(element);
-	const anchor = useTargetAnchor(element);
+	const anchor = usePopoverAnchor(element);
 
 	const direction = useRef(1);
 	const advanceLock = useRef(false);

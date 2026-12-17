@@ -15,7 +15,13 @@ import { __, sprintf } from '@wordpress/i18n';
 /**
  * Internal Dependencies
  */
-import { EDITOR_CANVAS, canvasDocuments, findTarget } from './editor-canvas';
+import { findAnchor, subscribeAnchors } from './anchors';
+import {
+	EDITOR_CANVAS,
+	canvasDocuments,
+	findTarget,
+	stepTarget,
+} from './editor-canvas';
 import { MediaPoster, VideoModal } from './media';
 import { resolvePlacement } from './training-popover';
 
@@ -233,18 +239,19 @@ export function HelpTip({
 }
 
 /**
- * Put a `HelpTip` next to the first element that matches each tip's selector,
- * in wp-admin or in the editor canvas iframe. Use it for controls your script
- * does not render. MutationObservers attach the tip again after React
- * re-renders the target.
+ * Put a `HelpTip` next to each tip's target, in wp-admin or in the editor
+ * canvas iframe. The tip's `anchor` (a `TrainingAnchor` id) resolves first;
+ * its `selector` is the fallback. Use it for controls your script does not
+ * render. MutationObservers attach the tip again after React re-renders the
+ * target.
  *
- * @param {Object[]} tips Tips: `{ id, selector, placement, title, description, media, side }`.
+ * @param {Object[]} tips Tips: `{ id, anchor, selector, placement, title, description, media, side }`.
  *                        `placement` is `after` (default), `before`, `start`, or `end`.
  * @return {Function} Stop observing and remove every tip.
  */
 export function mountHelpTips(tips) {
 	const items = (Array.isArray(tips) ? tips : []).filter(
-		(tip) => tip?.id && tip?.selector && tip?.title
+		(tip) => tip?.id && stepTarget(tip) && tip?.title
 	);
 	if (items.length === 0 || window !== window.top) {
 		return () => {};
@@ -253,6 +260,7 @@ export function mountHelpTips(tips) {
 	const attached = new Map();
 	const observers = new Map();
 	let frame = 0;
+	let unsubscribeAnchors = null;
 
 	const detach = (key) => {
 		const entry = attached.get(key);
@@ -264,7 +272,7 @@ export function mountHelpTips(tips) {
 		entry.host.remove();
 	};
 
-	const attach = (tip, target) => {
+	const attach = (tip, target, matchedAnchor) => {
 		const doc = target.ownerDocument;
 		injectIconStyle(doc);
 		const host = doc.createElement('span');
@@ -283,7 +291,7 @@ export function mountHelpTips(tips) {
 				side={tip.side}
 			/>
 		);
-		attached.set(tip.id, { target, host, root });
+		attached.set(tip.id, { target, host, root, matchedAnchor });
 	};
 
 	const schedule = () => {
@@ -324,12 +332,28 @@ export function mountHelpTips(tips) {
 		for (const tip of items) {
 			const entry = attached.get(tip.id);
 			if (entry?.target.isConnected && entry.host.isConnected) {
+				if (!tip.anchor || entry.matchedAnchor) {
+					continue;
+				}
+				const anchored = findAnchor(docs, tip.anchor);
+				if (!anchored) {
+					continue;
+				}
+				if (anchored === entry.target) {
+					entry.matchedAnchor = true;
+					continue;
+				}
+				detach(tip.id);
+				attach(tip, anchored, true);
 				continue;
 			}
 			detach(tip.id);
-			const target = findTarget(docs, tip.selector);
+			const anchored = tip.anchor ? findAnchor(docs, tip.anchor) : null;
+			const target =
+				anchored ??
+				(tip.selector ? findTarget(docs, tip.selector) : null);
 			if (target) {
-				attach(tip, target);
+				attach(tip, target, Boolean(anchored));
 			}
 		}
 	}
@@ -337,6 +361,9 @@ export function mountHelpTips(tips) {
 	const start = () => {
 		// iframe load events do not bubble, so listen in the capture phase.
 		document.addEventListener('load', onCanvasLoad, true);
+		if (items.some((tip) => tip.anchor)) {
+			unsubscribeAnchors = subscribeAnchors(schedule);
+		}
 		sync();
 	};
 	if (document.body) {
@@ -349,6 +376,7 @@ export function mountHelpTips(tips) {
 		window.cancelAnimationFrame(frame);
 		document.removeEventListener('DOMContentLoaded', start);
 		document.removeEventListener('load', onCanvasLoad, true);
+		unsubscribeAnchors?.();
 		observers.forEach((observer) => observer.disconnect());
 		observers.clear();
 		[...attached.keys()].forEach(detach);

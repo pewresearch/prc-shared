@@ -13,8 +13,9 @@ import { PausedPill } from './paused-pill';
 import { resetSessionStores } from './session-store';
 import { Spotlight } from './spotlight';
 import { TrainingPopover } from './training-popover';
+import { TrainingAnchor } from './training-anchor';
 import { TrainingTour } from './training-tour';
-import { useTargetAnchor, useTargetBox } from './use-step-target';
+import { usePopoverAnchor, useTargetBox } from './use-step-target';
 import './style.scss';
 
 const DEMO_MODULE = 'storybook/demo';
@@ -23,13 +24,13 @@ const DEMO_STEPS = [
 	{
 		title: 'Welcome',
 		description:
-			'A step without a selector shows in the center of the page.',
-		selector: null,
+			'A step without an anchor or a selector shows in the center of the page.',
 	},
 	{
 		title: 'Name your chart',
-		description: 'Type a name. Next moves on without a click.',
-		selector: '[data-demo="name"]',
+		description:
+			'This step points at a TrainingAnchor. Type a name. Next moves on without a click.',
+		anchor: 'storybook/demo-name',
 		side: 'right',
 	},
 	{
@@ -51,7 +52,11 @@ function DemoPage() {
 	const [clicks, setClicks] = useState(0);
 	return (
 		<div style={{ display: 'grid', gap: 24, maxWidth: 480, padding: 48 }}>
-			<input data-demo="name" placeholder="Chart name" />
+			<TrainingAnchor
+				as="input"
+				id="storybook/demo-name"
+				placeholder="Chart name"
+			/>
 			<Button
 				__next40pxDefaultSize
 				data-demo="options"
@@ -71,7 +76,7 @@ function Highlighted({ blockTarget, children }) {
 	const ref = useRef(null);
 	const [element, setElement] = useState(null);
 	const box = useTargetBox(element);
-	const anchor = useTargetAnchor(element);
+	const anchor = usePopoverAnchor(element);
 	useEffect(() => setElement(ref.current), []);
 	return (
 		<div style={{ padding: 120 }}>

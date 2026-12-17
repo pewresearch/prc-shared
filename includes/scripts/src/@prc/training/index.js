@@ -11,12 +11,19 @@ export {
 	requestAttention,
 } from './attention';
 export { resolveBackClickTarget, resolveNextClickTarget } from './advance';
+export {
+	ANCHOR_ATTRIBUTE,
+	anchorSelector,
+	findAnchor,
+	registerAnchor,
+} from './anchors';
 export { canvasBox, targetBox } from './canvas-target';
 export {
 	EDITOR_CANVAS,
 	canvasDocuments,
 	findTarget,
 	queryAdminOrCanvas,
+	stepTarget,
 } from './editor-canvas';
 export { HelpTip, mountHelpTips } from './help-tip';
 export { MediaPoster, VideoModal, resolveMedia } from './media';
@@ -36,11 +43,12 @@ export {
 export { STATUS } from './session-state';
 export { MODULE_COMPLETED, readSession } from './session-store';
 export { Spotlight } from './spotlight';
+export { TrainingAnchor, useTrainingAnchor } from './training-anchor';
 export { TrainingPopover } from './training-popover';
 export { TrainingTour } from './training-tour';
 export {
+	usePopoverAnchor,
 	useStepTarget,
-	useTargetAnchor,
 	useTargetBox,
 } from './use-step-target';
 export { useTrainingSession } from './use-training-session';

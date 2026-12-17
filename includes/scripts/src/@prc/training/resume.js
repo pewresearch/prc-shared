@@ -1,15 +1,17 @@
+import { stepTarget } from './editor-canvas.js';
+
 /**
- * Highest step at or before `upTo` whose selector matches now, or -1.
+ * Highest step at or before `upTo` whose anchor or selector matches now, or -1.
  *
  * @param {{step: Object}[]} matching Steps on this screen.
  * @param {number}           upTo     Last step index to check.
- * @param {Function}         query    Selector lookup.
+ * @param {Function}         query    Target lookup. See `stepTarget`.
  * @return {number} Step index, or -1.
  */
 export function highestResolvableStep(matching, upTo, query) {
 	for (let index = Math.min(upTo, matching.length - 1); index >= 0; index--) {
-		const selector = matching[index]?.step?.selector;
-		if (selector && query(selector)) {
+		const target = stepTarget(matching[index]?.step);
+		if (target && query(target)) {
 			return index;
 		}
 	}
@@ -24,14 +26,14 @@ export function highestResolvableStep(matching, upTo, query) {
  * @param {{step: Object}[]} matching          Steps on this screen.
  * @param {number}           start             Stored step index.
  * @param {Object}           options
- * @param {Function}         options.query     Selector lookup.
+ * @param {Function}         options.query     Target lookup. See `stepTarget`.
  * @param {number}           [options.graceMs] Wait after an earlier step shows.
  * @param {AbortSignal}      [options.signal]  Cancels the wait when aborted.
  * @return {Promise<number>} Step index to start on, or -1 when aborted.
  */
 export function resumeStep(matching, start, { query, graceMs = 1000, signal }) {
 	const stored = matching[start]?.step;
-	if (!stored?.selector) {
+	if (!stepTarget(stored)) {
 		return Promise.resolve(signal?.aborted ? -1 : start);
 	}
 	const limit = stored.waitMs ?? 8000;
