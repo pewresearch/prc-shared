@@ -4,21 +4,17 @@
 // https://usehooks.com/useDarkMode/
 import { useEffect } from 'react';
 import useLocalStorage from './useLocalStorage';
-import useMedia from './useMedia';
+import { useColorScheme } from './useColorScheme';
 
 function useDarkMode() {
 	// Use our useLocalStorage hook to persist state through a page refresh.
 	// Read the recipe for this hook to learn more: usehooks.com/useLocalStorage
-	const [enabledState, setEnabledState] = useLocalStorage<boolean>(
+	const [, setEnabledState] = useLocalStorage<boolean>(
 		'dark-mode-enabled',
 		false
 	);
-	// See if user has set a browser or OS preference for dark mode.
-	// The usePrefersDarkMode hook composes a useMedia hook (see code below).
-	const prefersDarkMode = usePrefersDarkMode();
-	// If enabledState is defined use it, otherwise fallback to prefersDarkMode.
-	// This allows user to override OS level setting on our website.
-	const enabled = prefersDarkMode;
+	// The site dark-mode toggle wins over the OS preference.
+	const enabled = usePrefersDarkMode();
 	// Fire off effect that add/removes dark mode class
 	useEffect(
 		() => {
@@ -37,7 +33,7 @@ function useDarkMode() {
 }
 
 function usePrefersDarkMode() {
-	return useMedia(['(prefers-color-scheme: dark)'], [true], false);
+	return useColorScheme() === 'dark';
 }
 
 export default useDarkMode;

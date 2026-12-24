@@ -55,13 +55,20 @@ export const getSharedProps = ({
 		layout,
 		diffColumn
 	);
-	const { alt } = metadata;
+	const { alt, title, hasDataTable } = metadata;
 
 	// Use actualContentHeight for grid height if provided (for grouped charts)
 	const gridHeight = actualContentHeight || innerHeight;
 
 	return {
-		ariaProps: getAria({ chartType, data, tableData, alt }),
+		ariaProps: getAria({
+			chartType,
+			data,
+			tableData,
+			alt,
+			title,
+			hasDataTable,
+		}),
 		labelProps: getLabelProps(labels),
 		legendProps: getLegendProps(legend),
 		voronoiProps: getVoronoiProps(voronoi),

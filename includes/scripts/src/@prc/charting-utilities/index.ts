@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- package entry; one re-export per module */
 // Types
 export * from './types/animate';
 export * from './types/animation';
@@ -56,6 +57,7 @@ export type { UseSeriesMaskInput } from './hooks/useSeriesMask';
 export { useDragGesture } from './hooks/useDragGesture';
 export type { DragGesture, DragMoveResult } from './hooks/useDragGesture';
 export { useDarkMode } from './hooks/useDarkMode';
+export { useColorScheme } from './hooks/useColorScheme';
 export { useLocalStorage } from './hooks/useLocalStorage';
 export { useMedia } from './hooks/useMedia';
 export {
@@ -80,6 +82,11 @@ export {
 } from './hooks/useStateData';
 
 // Pure utilities
+export {
+	getColorScheme,
+	subscribeToColorScheme,
+} from './utilities/colorScheme';
+export type { ColorScheme } from './utilities/colorScheme';
 export { DEFAULT_FONT_FAMILY } from './utilities/defaultFontFamily';
 export { default as baseConfig } from './utilities/baseConfig';
 export { orderRows, type OrderRowsOptions } from './utilities/orderRows';
@@ -257,7 +264,7 @@ export type {
 
 // Compute: shared props, axes, grid, legend, line, size, text, tooltips
 export { getSharedProps } from './compute/sharedProps';
-export { getAria } from './compute/aria';
+export { getAria, isAuthoredAlt } from './compute/aria';
 export { getAxisProps } from './compute/axes';
 export { getGridProps } from './compute/grid';
 export {

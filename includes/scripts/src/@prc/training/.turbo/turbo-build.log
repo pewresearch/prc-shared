@@ -1,5 +1,5 @@
 
-> @prc/training@1.0.1 build
+> @prc/training@1.1.0 build
 > wp-scripts build
 
 Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
@@ -17,4 +17,4 @@ runtime modules 3.32 KiB 6 modules
 built modules 86.7 KiB (javascript) 4.55 KiB (css/mini-extract) [1m[33m[built][39m[22m
   [1m./index.js + 30 modules[39m[22m 86.7 KiB [1m[31m[not cacheable][39m[22m [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
   css ../../../../../../../node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[3].use[1]!../../../../../../../node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[3].use[2]!../../../../../../../node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[3].use[3]![1m./style.scss[39m[22m 4.55 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
-webpack 5.106.2 compiled [1m[32msuccessfully[39m[22m in 12140 ms
+webpack 5.106.2 compiled [1m[32msuccessfully[39m[22m in 11991 ms

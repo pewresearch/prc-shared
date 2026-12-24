@@ -1,12 +1,17 @@
 import type { FlatData } from '../types/flatData';
 import { TableData } from '../types/tableData';
+import { stripRichText } from '../utilities/richText';
 
 type AriaProps = {
 	chartType: string;
 	data: FlatData;
 	tableData?: TableData;
 	alt: string;
+	title?: string;
+	hasDataTable?: boolean;
 };
+
+const DATA_TABLE_HINT = 'Full data in the table under the Data button.';
 
 const isValidArray = (arr: unknown): arr is unknown[] => {
 	return Array.isArray(arr) && arr.length > 0;
@@ -60,26 +65,79 @@ const formatRowValues = (
 		.join(', ');
 };
 
-const createAriaAttributes = (
+const normalizeText = (text: string): string =>
+	stripRichText(text).replace(/\s+/g, ' ').trim().toLowerCase();
+
+/**
+ * Whether alt text was written by an author rather than filled in by Chart
+ * Builder. The editor used to copy the title into alt, and older charts saved
+ * the old default sentence ("A bar chart showing that {title}." or "A bar
+ * chart."). A "showing that" sentence about anything but the current title
+ * may be the author's own words, so it counts as authored.
+ *
+ * @param alt   Stored alt text.
+ * @param title Chart title.
+ */
+export const isAuthoredAlt = (alt: string, title = ''): boolean => {
+	const cleanAlt = normalizeText(alt || '');
+	if (!cleanAlt) {
+		return false;
+	}
+	const cleanTitle = normalizeText(title || '');
+	if (cleanAlt === cleanTitle) {
+		return false;
+	}
+	const oldSentence = cleanAlt.match(
+		/^an? .+? chart(?: showing that (.+?))?\.?$/
+	);
+	if (!oldSentence) {
+		return true;
+	}
+	const subject = oldSentence[1];
+	return (
+		subject !== undefined &&
+		subject.replace(/\.+$/, '') !== cleanTitle.replace(/\.+$/, '')
+	);
+};
+
+/**
+ * Default screen reader label, following the W3C pattern for complex images:
+ * a short description that names the chart and says where the full data is.
+ * Chart titles are descriptive, so the title names what the chart shows.
+ *
+ * @param chartType    Readable chart type from the renderer.
+ * @param title        Chart title.
+ * @param hasDataTable Whether the page shows a Data button for this chart.
+ */
+const getDefaultLabel = (
 	chartType: string,
-	keys: string,
-	values: string,
-	alt: string
-) => {
+	title: string,
+	hasDataTable: boolean
+): string => {
+	const typeName = chartType.trim().replace(/^an?\s+/i, '');
+	const name = typeName.charAt(0).toUpperCase() + typeName.slice(1);
+	const subject = stripRichText(title || '')
+		.replace(/\s+/g, ' ')
+		.trim()
+		.replace(/\.+$/, '');
+	const label = subject ? `${name} showing ${subject}.` : `${name}.`;
+	return hasDataTable ? `${label} ${DATA_TABLE_HINT}` : label;
+};
+
+const createAriaAttributes = (keys: string, values: string, label: string) => {
 	if (keys.length === 0 || values.length === 0) {
 		return {};
 	}
 
 	return {
 		role: 'img',
-		'aria-label': alt,
+		'aria-label': label,
 		'aria-datavariables': keys,
 		'aria-datavaluearray': values,
-		'aria-roledescription': chartType,
 	};
 };
 
-const processDataArray = (chartType: string, data: FlatData, alt: string) => {
+const processDataArray = (data: FlatData, label: string) => {
 	if (!isValidArray(data) || !data[0]) {
 		return {};
 	}
@@ -90,14 +148,10 @@ const processDataArray = (chartType: string, data: FlatData, alt: string) => {
 	const validData = filterValidItems(data);
 	const values = formatDataValues(validData, indexesToRemove);
 
-	return createAriaAttributes(chartType, keys, values, alt);
+	return createAriaAttributes(keys, values, label);
 };
 
-const processTableData = (
-	chartType: string,
-	tableData: TableData,
-	alt: string
-) => {
+const processTableData = (tableData: TableData, label: string) => {
 	const { header, rows } = tableData;
 
 	if (!isValidArray(header) || !isValidArray(rows)) {
@@ -110,21 +164,32 @@ const processTableData = (
 	const validRows = filterValidItems(rows).filter((row) => isValidArray(row));
 	const values = formatRowValues(validRows as string[][], indexesToRemove);
 
-	return createAriaAttributes(chartType, keys, values, alt);
+	return createAriaAttributes(keys, values, label);
 };
 
 export const getAria = (props: AriaProps) => {
-	const { chartType, data, tableData, alt } = props;
+	const {
+		chartType,
+		data,
+		tableData,
+		alt,
+		title,
+		hasDataTable = false,
+	} = props;
 
 	// Return empty object if no data is available
 	if (!data && !tableData) {
 		return {};
 	}
 
+	const label = isAuthoredAlt(alt, title)
+		? alt
+		: getDefaultLabel(chartType, title || '', hasDataTable);
+
 	// Use table data if available, otherwise fall back to processed data
 	if (tableData) {
-		return processTableData(chartType, tableData, alt);
+		return processTableData(tableData, label);
 	}
 
-	return processDataArray(chartType, data, alt);
+	return processDataArray(data, label);
 };
