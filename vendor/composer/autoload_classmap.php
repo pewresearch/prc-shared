@@ -468,6 +468,7 @@ return array(
     'PRC\\Primitives\\DelayedAction\\DelayedAction' => $vendorDir . '/prc/primitives/src/delayed-action/DelayedAction.php',
     'PRC\\Primitives\\DelayedAction\\JobState' => $vendorDir . '/prc/primitives/src/delayed-action/JobState.php',
     'PRC\\Primitives\\DelayedAction\\Scheduler' => $vendorDir . '/prc/primitives/src/delayed-action/Scheduler.php',
+    'PRC\\Primitives\\Edge_Cache\\Edge_Cache' => $vendorDir . '/prc/primitives/src/edge-cache/Edge_Cache.php',
     'PRC\\Primitives\\Feature_Flags\\Assignment' => $vendorDir . '/prc/primitives/src/feature-flags/Assignment.php',
     'PRC\\Primitives\\Feature_Flags\\Audience' => $vendorDir . '/prc/primitives/src/feature-flags/Audience.php',
     'PRC\\Primitives\\Feature_Flags\\Evaluator' => $vendorDir . '/prc/primitives/src/feature-flags/Evaluator.php',

@@ -60,6 +60,7 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
             'PRC\\Primitives\\Post_Publish_Pipeline\\' => 37,
             'PRC\\Primitives\\HTML_Processors\\' => 31,
             'PRC\\Primitives\\Feature_Flags\\' => 29,
+            'PRC\\Primitives\\Edge_Cache\\' => 26,
             'PRC\\Primitives\\DelayedAction\\' => 29,
             'PRC\\Primitives\\Concurrency\\' => 27,
             'PRC\\Primitives\\BlockUtils\\' => 26,
@@ -157,6 +158,10 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
         'PRC\\Primitives\\Feature_Flags\\' =>
         array (
             0 => __DIR__ . '/..' . '/prc/primitives/src/feature-flags',
+        ),
+        'PRC\\Primitives\\Edge_Cache\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/prc/primitives/src/edge-cache',
         ),
         'PRC\\Primitives\\DelayedAction\\' =>
         array (
@@ -667,6 +672,7 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
         'PRC\\Primitives\\DelayedAction\\DelayedAction' => __DIR__ . '/..' . '/prc/primitives/src/delayed-action/DelayedAction.php',
         'PRC\\Primitives\\DelayedAction\\JobState' => __DIR__ . '/..' . '/prc/primitives/src/delayed-action/JobState.php',
         'PRC\\Primitives\\DelayedAction\\Scheduler' => __DIR__ . '/..' . '/prc/primitives/src/delayed-action/Scheduler.php',
+        'PRC\\Primitives\\Edge_Cache\\Edge_Cache' => __DIR__ . '/..' . '/prc/primitives/src/edge-cache/Edge_Cache.php',
         'PRC\\Primitives\\Feature_Flags\\Assignment' => __DIR__ . '/..' . '/prc/primitives/src/feature-flags/Assignment.php',
         'PRC\\Primitives\\Feature_Flags\\Audience' => __DIR__ . '/..' . '/prc/primitives/src/feature-flags/Audience.php',
         'PRC\\Primitives\\Feature_Flags\\Evaluator' => __DIR__ . '/..' . '/prc/primitives/src/feature-flags/Evaluator.php',

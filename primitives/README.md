@@ -16,7 +16,7 @@ Every public symbol lives under `PRC\Primitives\<Module>`.
 
 | Directory                    | Namespace                              | What it contains                                                                                                                                                                                     |
 | ---------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/block-utils/`           | `PRC\Primitives\BlockUtils`            | `classNames`, `find_block` / `find_blocks`, gap and spacing helpers, `Pagination`, `strip_block_from_post_content`, device and URL helpers                                                           |
+| `src/block-utils/`           | `PRC\Primitives\BlockUtils`            | `classNames`, `find_block` / `find_blocks`, `parse_blocks_with_bits`, `resolve_reference_blocks`, gap and spacing helpers, `Pagination`, `strip_block_from_post_content`, device and URL helpers     |
 | `src/html-processors/`       | `PRC\Primitives\HTML_Processors`       | `TableProcessor`, `HeadingProcessor`, `ElementFinder`, and the `parse_*` functions                                                                                                                   |
 | `src/delayed-action/`        | `PRC\Primitives\DelayedAction`         | Queue and cancel a unique delayed Action Scheduler job                                                                                                                                               |
 | `src/url-helper/`            | `PRC\Primitives\URL_Helper`            | `URL_Helper`, which resolves a preview link, wp-admin edit link, or canonical URL to a post ID                                                                                                       |
@@ -26,6 +26,7 @@ Every public symbol lives under `PRC\Primitives\<Module>`.
 | `src/concurrency/`           | `PRC\Primitives\Concurrency`           | `Lease`, a per-key options-table lease with a heartbeat; `Claim_Store`, `Options_Claim_Store`, and `Table_Claim_Store`, first-writer-wins claims; `run_once`; `Meta_State`, post meta state machines |
 | `src/rest-privacy/`          | `PRC\Primitives\REST_Privacy`          | `Private_Posts_Controller` and `Private_Terms_Controller`, REST controllers that keep a non-public post type or taxonomy out of the public REST API                                                  |
 | `src/training/`              | `PRC\Primitives\Training`              | `Screen`, `Media`, `Session`, and `attach_session`: the PHP side of an in-app training session that the `@prc/training` script runs                                                                  |
+| `src/edge-cache/`            | `PRC\Primitives\Edge_Cache`            | `Edge_Cache`: Cache-Control headers that let the VIP edge keep a response longer than its default                                                                                                    |
 
 Callers keep their own post meta and hook callbacks. `DelayedAction` only talks to the scheduler.
 
@@ -504,6 +505,36 @@ The script sends the `wp_rest` nonce in `X-WP-Nonce`. A session with no URLs run
 `Screen::current()` returns a ScreenMatch: `postTypeEditor` with `postType`, `pageSlug` with `pageSlug`, `dashboard`, or `admin`. `Screen::matches()` and `Screen::any_match()` compare ScreenMatch values. The `anyAdmin` kind matches every screen. `Screen::sanitize_list()` drops entries that are not valid.
 
 `Media::resolve_map()` turns attachment slugs into URLs. It reads the primary site, so one upload serves the network. It leaves out an entry when the poster or the video is missing, and writes the reason to the error log. Lookups are cached for one hour and dropped when an attachment changes. `boot()` also lets primary-site authors upload `.vtt` caption files.
+
+### Edge cache headers
+
+`Edge_Cache` holds the mechanics a plugin needs to let the VIP page cache keep a response longer than its default (30 minutes at the edge, served stale for 12 hours while it refreshes or when origin fails). The plugin decides which responses are cacheable and for how long; `Edge_Cache` answers whether the request is the same for every visitor, builds the value, and sends it.
+
+```php
+use PRC\Primitives\Edge_Cache\Edge_Cache;
+
+add_action(
+	'template_redirect',
+	static function () {
+		$request = Edge_Cache::current_request() + array( 'segmented' => Edge_Cache::is_segmented_visitor() );
+		if ( ! Edge_Cache::is_public( $request ) || $request['segmented'] || ! is_singular( 'quiz' ) ) {
+			return;
+		}
+		$edge_ttl = Edge_Cache::ttl( 'prc_example_edge_ttl', 2 * HOUR_IN_SECONDS );
+		Edge_Cache::send( Edge_Cache::cache_control( 5 * MINUTE_IN_SECONDS, $edge_ttl, headers_list() ) );
+	},
+	99
+);
+```
+
+- `is_public()` is true for a GET or HEAD with no logged-in user, preview, admin screen, or REST request. A missing fact counts as the anonymous GET default.
+- `cache_control()` returns `max-age={browser}, s-maxage={edge}`, or null when the edge TTL is 0 or a queued Cache-Control already says `no-cache`, `no-store`, or `private`. Pass `false` as the fourth argument to replace such a header, for example with a short TTL for a degraded page.
+- It never sends `stale-while-revalidate` or `stale-if-error`: a value under 12 hours would shorten the VIP default.
+- `ttl()` reads a filter and clamps it to 0 or more. Zero means "send no header", so the filter is the kill switch.
+- `is_segmented_visitor()` is true for a visitor in any VIP `Vary_Cache` group or with the VIP nocache cookie. Use it when the response may depend on the segment.
+- `send()` does nothing after headers are sent. It removes `Expires` and `Pragma`, which `nocache_headers()` sets, then replaces `Cache-Control`. Block templates render before output, so a block can still call it.
+
+Used by `prc-quiz-builder` (`Edge_Cache`) and `prc-elasticpress` (`Search_Edge_Cache`).
 
 ## Tests
 

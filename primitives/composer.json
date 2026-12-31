@@ -2,7 +2,7 @@
 	"name": "prc/primitives",
 	"description": "Shared PHP primitives for the PRC Platform: block utilities, HTML processors, delayed Action Scheduler jobs, URL to post ID resolution, term data store relationships, feature flags, post publish pipeline lifecycle hooks, and in-app training sessions.",
 	"type": "library",
-	"version": "2.5.0",
+	"version": "2.7.0",
 	"license": "GPL-2.0-or-later",
 	"require": {
 		"php": ">=8.2",
@@ -18,7 +18,8 @@
 			"PRC\\Primitives\\Signed_Fetch\\": "src/signed-fetch/",
 			"PRC\\Primitives\\Concurrency\\": "src/concurrency/",
 			"PRC\\Primitives\\REST_Privacy\\": "src/rest-privacy/",
-			"PRC\\Primitives\\Training\\": "src/training/"
+			"PRC\\Primitives\\Training\\": "src/training/",
+			"PRC\\Primitives\\Edge_Cache\\": "src/edge-cache/"
 		},
 		"files": [
 			"src/block-utils/functions.php",

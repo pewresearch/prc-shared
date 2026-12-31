@@ -8,9 +8,11 @@
 namespace PRC\Primitives\BlockUtils;
 
 use DougSisk\CountryState\CountryState;
+use WP_Block_Patterns_Registry;
 use WP_Block_Type_Registry;
 use WP_Error;
 use WP_HTML_Tag_Processor;
+use WP_Query;
 
 /**
  * Helper utility to include all PRC formatted class-<block-name>.php files from the plugin (or any file path) /src directory.
@@ -100,6 +102,124 @@ function find_blocks( $blocks, $pattern = 'prc-block/', $depth = 0 ) {
 	}
 
 	return $found_blocks;
+}
+
+/**
+ * Parse block content without the block bits that are disabled.
+ *
+ * For code that reads post content without `render_block`. The filter belongs
+ * to PRC Block Bits. When Block Bits is not active, this is `parse_blocks()`.
+ *
+ * @param string $content Serialized block content.
+ * @return array[] Parsed blocks, as `parse_blocks()` returns them.
+ */
+function parse_blocks_with_bits( $content ) {
+	return parse_blocks( apply_filters( 'prc_block_bits_remove_disabled', $content ) );
+}
+
+/**
+ * Get the content that core renders for a template part of the active theme.
+ *
+ * That is the published customization, otherwise (or when core cannot build it)
+ * the theme file.
+ * `get_block_template()` also returns draft and trashed customizations, so
+ * this follows `render_block_core_template_part()` instead.
+ *
+ * @param string $slug Template part slug.
+ * @return string Block content, or an empty string.
+ */
+function get_rendered_template_part_content( string $slug ): string {
+	$theme = get_stylesheet();
+	$query = new WP_Query(
+		array(
+			'post_type'           => 'wp_template_part',
+			'post_status'         => 'publish',
+			'post_name__in'       => array( $slug ),
+			'tax_query'           => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- The one-row lookup that core's renderer makes.
+				array(
+					'taxonomy' => 'wp_theme',
+					'field'    => 'name',
+					'terms'    => $theme,
+				),
+			),
+			'posts_per_page'      => 1,
+			'no_found_rows'       => true,
+			'lazy_load_term_meta' => false,
+		)
+	);
+	if ( ! empty( $query->posts ) ) {
+		$template = _build_block_template_result_from_post( $query->posts[0] );
+		if ( ! is_wp_error( $template ) ) {
+			return (string) $template->content;
+		}
+	}
+	if ( 0 !== validate_file( $slug ) ) {
+		return '';
+	}
+	$template = get_block_file_template( $theme . '//' . $slug, 'wp_template_part' );
+	return (string) ( $template->content ?? '' );
+}
+
+/**
+ * Get the blocks that a synced pattern, registered pattern, or template part block points to.
+ *
+ * Use it while walking a parsed tree, to see the blocks that `innerBlocks` does
+ * not hold. A reference expands only to what core renders: a published synced
+ * pattern with no password, a registered pattern, or a template part of the
+ * active theme. Each reference expands once per `$seen` list, so a cycle of
+ * references ends.
+ *
+ * @param array               $block Parsed block.
+ * @param array<string, true> $seen  Visited reference keys. Pass the same array for one whole walk.
+ * @return array[] Parsed blocks, or an empty array when there is nothing to expand.
+ */
+function resolve_reference_blocks( array $block, array &$seen ): array {
+	$name  = $block['blockName'] ?? '';
+	$attrs = is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();
+
+	if ( 'core/block' === $name ) {
+		$ref = (int) ( $attrs['ref'] ?? 0 );
+		$key = 'block:' . $ref;
+		if ( $ref <= 0 || isset( $seen[ $key ] ) ) {
+			return array();
+		}
+		$seen[ $key ] = true;
+
+		$post = get_post( $ref );
+		if (
+			! is_object( $post )
+			|| 'wp_block' !== ( $post->post_type ?? '' )
+			|| 'publish' !== ( $post->post_status ?? '' )
+			|| ! empty( $post->post_password )
+		) {
+			return array();
+		}
+		$content = (string) ( $post->post_content ?? '' );
+	} elseif ( 'core/pattern' === $name ) {
+		$slug = isset( $attrs['slug'] ) && is_string( $attrs['slug'] ) ? $attrs['slug'] : '';
+		$key  = 'pattern:' . $slug;
+		if ( '' === $slug || isset( $seen[ $key ] ) || ! class_exists( 'WP_Block_Patterns_Registry' ) ) {
+			return array();
+		}
+		$seen[ $key ] = true;
+
+		$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
+		$content = is_array( $pattern ) ? (string) ( $pattern['content'] ?? '' ) : '';
+	} elseif ( 'core/template-part' === $name ) {
+		$slug  = isset( $attrs['slug'] ) && is_string( $attrs['slug'] ) ? $attrs['slug'] : '';
+		$theme = $attrs['theme'] ?? get_stylesheet();
+		$key   = 'template-part:' . $slug;
+		// Core renders only the parts of the active theme.
+		if ( '' === $slug || get_stylesheet() !== $theme || isset( $seen[ $key ] ) ) {
+			return array();
+		}
+		$seen[ $key ] = true;
+		$content      = get_rendered_template_part_content( $slug );
+	} else {
+		return array();
+	}
+
+	return '' === trim( $content ) ? array() : parse_blocks_with_bits( $content );
 }
 
 /**

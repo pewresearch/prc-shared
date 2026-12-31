@@ -24,6 +24,7 @@ return array(
     'PRC\\Primitives\\Post_Publish_Pipeline\\' => array($vendorDir . '/prc/primitives/src/post-publish-pipeline'),
     'PRC\\Primitives\\HTML_Processors\\' => array($vendorDir . '/prc/primitives/src/html-processors'),
     'PRC\\Primitives\\Feature_Flags\\' => array($vendorDir . '/prc/primitives/src/feature-flags'),
+    'PRC\\Primitives\\Edge_Cache\\' => array($vendorDir . '/prc/primitives/src/edge-cache'),
     'PRC\\Primitives\\DelayedAction\\' => array($vendorDir . '/prc/primitives/src/delayed-action'),
     'PRC\\Primitives\\Concurrency\\' => array($vendorDir . '/prc/primitives/src/concurrency'),
     'PRC\\Primitives\\BlockUtils\\' => array($vendorDir . '/prc/primitives/src/block-utils'),

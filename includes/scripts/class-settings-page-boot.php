@@ -327,6 +327,22 @@ final class Settings_Page_Boot {
 		}
 
 		self::$active_full_page_container = $config['container_id'];
+
+		$title = get_admin_page_title();
+		?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title><?php echo esc_html( wp_strip_all_tags( $title ) ); ?></title>
+		<?php
+		// Admin scripts read these globals at load time (for example `pagenow`).
+		wp_print_inline_script_tag( self::get_admin_globals_script( $hook_suffix ) );
+
+		// Callbacks may echo markup here (the VIP mu-plugins print a <style>
+		// for users who manage plugins). Fired in <head>, as admin-header.php
+		// does, that output cannot precede the doctype and force quirks mode.
 		/** This action is documented in wp-admin/admin-header.php */
 		do_action( 'admin_enqueue_scripts', $hook_suffix );
 
@@ -351,17 +367,6 @@ final class Settings_Page_Boot {
 			:where(#wpadminbar) { display: none; }'
 		);
 
-		$title = get_admin_page_title();
-		?>
-<!DOCTYPE html>
-<html <?php language_attributes(); ?>>
-<head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title><?php echo esc_html( wp_strip_all_tags( $title ) ); ?></title>
-		<?php
-		// Admin scripts read these globals at load time (for example `pagenow`).
-		wp_print_inline_script_tag( self::get_admin_globals_script( $hook_suffix ) );
 		/** This action is documented in wp-admin/admin-header.php */
 		do_action( "admin_print_styles-{$hook_suffix}" ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
 		/** This action is documented in wp-admin/admin-header.php */

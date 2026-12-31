@@ -759,12 +759,12 @@
         },
         {
             "name": "prc/primitives",
-            "version": "2.5.0",
-            "version_normalized": "2.5.0.0",
+            "version": "2.7.0",
+            "version_normalized": "2.7.0.0",
             "dist": {
                 "type": "path",
                 "url": "primitives",
-                "reference": "6419c15e2f6708734bc459c08d1d0f925c8e4f64"
+                "reference": "3ee86d028702f22d2a6196155efd2c194d961030"
             },
             "require": {
                 "dougsisk/laravel-country-state": "^5.0",
@@ -782,7 +782,8 @@
                     "PRC\\Primitives\\Signed_Fetch\\": "src/signed-fetch/",
                     "PRC\\Primitives\\Concurrency\\": "src/concurrency/",
                     "PRC\\Primitives\\REST_Privacy\\": "src/rest-privacy/",
-                    "PRC\\Primitives\\Training\\": "src/training/"
+                    "PRC\\Primitives\\Training\\": "src/training/",
+                    "PRC\\Primitives\\Edge_Cache\\": "src/edge-cache/"
                 },
                 "files": [
                     "src/block-utils/functions.php",
