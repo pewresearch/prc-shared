@@ -1,5 +1,17 @@
 # @prc/shared
 
+## 1.12.0
+
+### Minor Changes
+
+- 1745322: Adds shared edge cache helpers that plugins use to let the VIP edge keep anonymous pages longer. Search pages now use them; their cache headers do not change.
+
+### Patch Changes
+
+- 7d551f2: A block bit that is disabled in Settings no longer renders. Before, its saved text stayed on the page (an icon bit could show as `%icon%`), and also showed in excerpts, Markdown, email, Apple News and print tables of contents. Saved post content does not change.
+- 3ac538c: The full-page Status Board, Calendar, and Workspaces screens now render in standards mode for administrators and producers, as they already did for editors and authors. Before, a style printed ahead of the doctype put these screens in the browser's quirks mode.
+- fc4f4ee: PRC Shared now provides the helpers that parse block content without disabled block bits and that expand synced patterns, block patterns and template parts. Quiz Builder, Apple News, Email Builder and Block Library use them.
+
 ## 1.11.0
 
 ### Minor Changes
