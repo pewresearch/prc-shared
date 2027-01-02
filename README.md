@@ -82,9 +82,46 @@ Charting-library chart type stories live under `plugins/prc-charting-library/src
 
 Shared React UI under `includes/scripts/src/@prc/components/`, exported from `@prc/components` (handle `prc-components`). Documented here when multiple plugins consume the same primitive.
 
+### `DownloadStats`
+
+The download-statistics view shared by the dataset panel (`prc-datasets`) and the Private Files block panel (`prc-user-accounts`): all-time total, year and month pickers, and a heatmap of months or days.
+
+```tsx
+import { DownloadStats } from '@prc/components';
+
+<PanelBody title="Download stats">
+	<DownloadStats
+		path={`/prc-api/v3/datasets/download-stats?dataset_id=${postId}`}
+		id="dataset-download-stats"
+		renderSummary={(stats) => <p>{stats.note}</p>} // optional
+	/>
+</PanelBody>;
+```
+
+The route returns `{ total, log, daily }`. `log` is year => month (`MM`) => count, and `daily` is year => month => day (`DD`) => count. A response can also send `splits` (`Y-m` => `{ before, after, upload_day }`) with `new_data_uploaded`, and the month then shows `before|after`. In PHP, build these maps with `PRC\Primitives\Analytics\Series`.
+
+### `PeriodHeatmap`
+
+Year and month pickers over a heatmap of months or days. `DownloadStats` and the quiz analytics view (`prc-quiz-builder`) both render it. Use it when you already have the counts.
+
+```tsx
+import { PeriodHeatmap } from '@prc/components';
+
+<PeriodHeatmap
+	id="quiz-stats"
+	years={['2026', '2025']} // in the order the year picker lists them
+	log={log} // year => month (`MM`) => count
+	daily={daily} // year => month => day (`DD`) => count
+	text={{ yearTotal, dayTotal, openMonth, noDays }} // wording for what is counted
+	formatValue={formatCompactNumber} // optional; cells then show the full number on hover
+/>;
+```
+
+`renderMonthValue` replaces the value in a month cell. `getDayDetail` adds a note above a day grid and highlights one day.
+
 ### `CalendarHeatmap` + `AnalyticsPeriodControls`
 
-Year/month analytics picker used by dataset and quiz inspector panels (`prc-datasets` stats sidebar, `prc-quiz-builder` quiz analytics).
+The grid and the pickers inside `PeriodHeatmap`. Use them directly only when you need a different layout.
 
 ```tsx
 import {

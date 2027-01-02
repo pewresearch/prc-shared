@@ -1,5 +1,11 @@
 # @prc/shared
 
+## 1.12.1
+
+### Patch Changes
+
+- c574cbc: PRC Firebase no longer ships to its public mirror. The audience verification helpers moved to PRC Shared, so Datasets, Email Builder, and Quiz Builder load them from there.
+
 ## 1.12.0
 
 ### Minor Changes

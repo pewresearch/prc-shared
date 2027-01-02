@@ -15,6 +15,14 @@ export type {
 	CalendarHeatmapProps,
 	HeatLevel,
 } from './calendar-heatmap';
+export { default as PeriodHeatmap } from './calendar-heatmap/period-heatmap';
+export type { PeriodHeatmapProps } from './calendar-heatmap/period-heatmap';
+export { default as DownloadStats } from './download-stats';
+export type {
+	DownloadStatsData,
+	DownloadStatsProps,
+	MonthSplit,
+} from './download-stats';
 
 export { default as AudienceBuildPanel } from './audience-build-panel';
 export type {

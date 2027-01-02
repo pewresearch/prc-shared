@@ -63,6 +63,10 @@ if ( function_exists( '\PRC\Primitives\Training\boot' ) ) {
 	\PRC\Primitives\Training\boot();
 }
 
+if ( class_exists( '\PRC\Primitives\Analytics\Download_Counts' ) ) {
+	\PRC\Primitives\Analytics\Download_Counts::boot();
+}
+
 /**
  * Helper utilities
  */

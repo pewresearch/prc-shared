@@ -759,12 +759,12 @@
         },
         {
             "name": "prc/primitives",
-            "version": "2.7.0",
-            "version_normalized": "2.7.0.0",
+            "version": "2.8.0",
+            "version_normalized": "2.8.0.0",
             "dist": {
                 "type": "path",
                 "url": "primitives",
-                "reference": "3ee86d028702f22d2a6196155efd2c194d961030"
+                "reference": "0b50ba64b61e27fbc732dde4257fef42886ab3c7"
             },
             "require": {
                 "dougsisk/laravel-country-state": "^5.0",
@@ -783,7 +783,8 @@
                     "PRC\\Primitives\\Concurrency\\": "src/concurrency/",
                     "PRC\\Primitives\\REST_Privacy\\": "src/rest-privacy/",
                     "PRC\\Primitives\\Training\\": "src/training/",
-                    "PRC\\Primitives\\Edge_Cache\\": "src/edge-cache/"
+                    "PRC\\Primitives\\Edge_Cache\\": "src/edge-cache/",
+                    "PRC\\Primitives\\Analytics\\": "src/analytics/"
                 },
                 "files": [
                     "src/block-utils/functions.php",
@@ -800,7 +801,7 @@
             "license": [
                 "GPL-2.0-or-later"
             ],
-            "description": "Shared PHP primitives for the PRC Platform: block utilities, HTML processors, delayed Action Scheduler jobs, URL to post ID resolution, term data store relationships, feature flags, post publish pipeline lifecycle hooks, and in-app training sessions.",
+            "description": "Shared PHP primitives for the PRC Platform: block utilities, HTML processors, delayed Action Scheduler jobs, URL to post ID resolution, term data store relationships, feature flags, post publish pipeline lifecycle hooks, in-app training sessions, and shared analytics math.",
             "transport-options": {
                 "symlink": false,
                 "relative": true

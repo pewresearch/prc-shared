@@ -64,6 +64,7 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
             'PRC\\Primitives\\DelayedAction\\' => 29,
             'PRC\\Primitives\\Concurrency\\' => 27,
             'PRC\\Primitives\\BlockUtils\\' => 26,
+            'PRC\\Primitives\\Analytics\\' => 25,
         ),
         'I' =>
         array (
@@ -174,6 +175,10 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
         'PRC\\Primitives\\BlockUtils\\' =>
         array (
             0 => __DIR__ . '/..' . '/prc/primitives/src/block-utils',
+        ),
+        'PRC\\Primitives\\Analytics\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/prc/primitives/src/analytics',
         ),
         'Illuminate\\Support\\' =>
         array (
@@ -655,6 +660,14 @@ class ComposerStaticInitd4fe8702beb6897ff69f5afcd4f6b8c3
         'Illuminate\\Support\\ValidatedInput' => __DIR__ . '/..' . '/illuminate/support/ValidatedInput.php',
         'Illuminate\\Support\\ViewErrorBag' => __DIR__ . '/..' . '/illuminate/support/ViewErrorBag.php',
         'NoDiscard' => __DIR__ . '/..' . '/symfony/polyfill-php85/Resources/stubs/NoDiscard.php',
+        'PRC\\Primitives\\Analytics\\Audience' => __DIR__ . '/..' . '/prc/primitives/src/analytics/Audience.php',
+        'PRC\\Primitives\\Analytics\\Audience_Source' => __DIR__ . '/..' . '/prc/primitives/src/analytics/Audience_Source.php',
+        'PRC\\Primitives\\Analytics\\Breakdown' => __DIR__ . '/..' . '/prc/primitives/src/analytics/Breakdown.php',
+        'PRC\\Primitives\\Analytics\\Counter_Table' => __DIR__ . '/..' . '/prc/primitives/src/analytics/Counter_Table.php',
+        'PRC\\Primitives\\Analytics\\Download_Counts' => __DIR__ . '/..' . '/prc/primitives/src/analytics/Download_Counts.php',
+        'PRC\\Primitives\\Analytics\\Period' => __DIR__ . '/..' . '/prc/primitives/src/analytics/Period.php',
+        'PRC\\Primitives\\Analytics\\Rate' => __DIR__ . '/..' . '/prc/primitives/src/analytics/Rate.php',
+        'PRC\\Primitives\\Analytics\\Series' => __DIR__ . '/..' . '/prc/primitives/src/analytics/Series.php',
         'PRC\\Primitives\\BlockUtils\\Lists' => __DIR__ . '/..' . '/prc/primitives/src/block-utils/Lists.php',
         'PRC\\Primitives\\BlockUtils\\Pagination' => __DIR__ . '/..' . '/prc/primitives/src/block-utils/Pagination.php',
         'PRC\\Primitives\\BlockUtils\\PostContentBlockFilter' => __DIR__ . '/..' . '/prc/primitives/src/block-utils/PostContentBlockFilter.php',

@@ -28,6 +28,7 @@ return array(
     'PRC\\Primitives\\DelayedAction\\' => array($vendorDir . '/prc/primitives/src/delayed-action'),
     'PRC\\Primitives\\Concurrency\\' => array($vendorDir . '/prc/primitives/src/concurrency'),
     'PRC\\Primitives\\BlockUtils\\' => array($vendorDir . '/prc/primitives/src/block-utils'),
+    'PRC\\Primitives\\Analytics\\' => array($vendorDir . '/prc/primitives/src/analytics'),
     'Illuminate\\Support\\' => array($vendorDir . '/illuminate/support', $vendorDir . '/illuminate/reflection', $vendorDir . '/illuminate/collections', $vendorDir . '/illuminate/macroable', $vendorDir . '/illuminate/conditionable'),
     'Illuminate\\Contracts\\' => array($vendorDir . '/illuminate/contracts'),
     'DougSisk\\CountryState\\' => array($vendorDir . '/dougsisk/laravel-country-state/src'),
